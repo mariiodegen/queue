@@ -107,8 +107,8 @@ const ShopDetails = () => {
         </button>
       </div>
 
-      <div className="container-page -mt-20 relative z-10 max-w-3xl">
-        <div className="bg-card rounded-xl border border-line p-8 md:p-12">
+      <div className="container-page -mt-20 relative z-10">
+        <div className="max-w-3xl mx-auto bg-card rounded-xl border border-line p-8 md:p-12">
           <div className="flex justify-between items-start mb-5">
             <div>
               <Badge variant="accent">{shop.category}</Badge>

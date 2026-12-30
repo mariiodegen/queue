@@ -22,8 +22,14 @@ function App() {
   return (
     <div className="flex flex-col min-h-screen">
       <ScrollToTop />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2 focus:rounded-lg focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.14em] focus:font-bold"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>

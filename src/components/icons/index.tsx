@@ -51,6 +51,16 @@ export const ArrowUp = (p: IconProps) =>
     <path d="m6 11 6-6 6 6" />
   </>);
 
+export const Menu = (p: IconProps) =>
+  base(p, <>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </>);
+
+export const X = (p: IconProps) =>
+  base(p, <>
+    <path d="M6 6 18 18M18 6 6 18" />
+  </>);
+
 export const Clock = (p: IconProps) =>
   base(p, <>
     <circle cx="12" cy="12" r="8.25" />
