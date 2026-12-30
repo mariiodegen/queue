@@ -1,6 +1,7 @@
 import { SignUp } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
 import { clerkAppearance } from "../lib/clerkAppearance";
+import { Logo } from "../components/graphics";
 
 const Signup = () => {
   return (
@@ -9,8 +10,8 @@ const Signup = () => {
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent font-bold mb-2">
           Join the line
         </p>
-        <h1 className="text-4xl font-extrabold tracking-tight text-ink">
-          Q-LINE
+        <h1 className="flex justify-center">
+          <Logo size={26} />
         </h1>
         <p className="text-ink-muted font-medium mt-1">
           Never stand in a queue again

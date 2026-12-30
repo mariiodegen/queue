@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { SignedIn, SignedOut, UserButton, useAuth } from "@clerk/clerk-react";
 import { LayoutDashboard } from "./icons";
-import { LogoMark } from "./graphics";
+import { Logo } from "./graphics";
 import ThemeToggle from "./ThemeToggle";
 import { buttonClasses } from "./ui";
 
@@ -17,14 +17,8 @@ const Navbar = () => {
 
   return (
     <nav className="flex justify-between items-center px-6 md:px-10 h-16 bg-canvas/90 backdrop-blur border-b border-line sticky top-0 z-50">
-      <Link
-        to="/"
-        className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-ink"
-      >
-        <span className="bg-accent text-on-accent p-1.5 rounded-md flex items-center justify-center">
-          <LogoMark size={20} />
-        </span>
-        Q-LINE
+      <Link to="/" aria-label="Q-LINE home">
+        <Logo />
       </Link>
 
       <div className="flex items-center gap-6 md:gap-8">

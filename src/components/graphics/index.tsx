@@ -1,29 +1,59 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
+import { cn } from "../../lib/cn";
 
 type GraphicProps = SVGProps<SVGSVGElement>;
 type IllustrationProps = SVGProps<SVGSVGElement> & { size?: number | string };
 
-/** Custom ticket mark used in the navbar, footer and boot splash. */
+/** Ticket silhouette with side notches and a Q punched out in true negative space. */
+const TICKET_PATH =
+  "M8 4h16a6 6 0 0 1 6 6v2.5a3.5 3.5 0 0 0 0 7V22a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-2.5a3.5 3.5 0 0 0 0-7V10a6 6 0 0 1 6-6Z";
+
+/** Custom Ticket-Q mark used in the navbar, footer, auth pages and boot splash. */
 export function LogoMark({ size = 24, className, ...rest }: IllustrationProps) {
+  const maskId = `ql-logo-${useId().replace(/:/g, "")}`;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
       className={className}
       {...rest}
     >
-      <path
-        d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4h15A2.5 2.5 0 0 1 24 6.5V9a2.5 2.5 0 0 0 0 5v2.5A2.5 2.5 0 0 1 21.5 19h-15A2.5 2.5 0 0 1 4 16.5V14a2.5 2.5 0 0 0 0-5Z"
-        fill="currentColor"
-      />
-      <path d="M10 4v3M10 11v3M10 19v3" stroke="var(--canvas)" strokeWidth="1.75" strokeLinecap="round" />
-      <circle cx="16.5" cy="11.5" r="1.25" fill="var(--canvas)" />
-      <path d="M14.5 15.25h4" stroke="var(--canvas)" strokeWidth="1.5" strokeLinecap="round" />
+      <mask id={maskId}>
+        <rect width="32" height="32" fill="white" />
+        <circle cx="14" cy="15" r="6" stroke="black" strokeWidth="3.4" />
+        <path
+          d="m18.2 19.2 5.3 5.3"
+          stroke="black"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </mask>
+      <path d={TICKET_PATH} fill="currentColor" mask={`url(#${maskId})`} />
     </svg>
+  );
+}
+
+/** Logo mark + wordmark lockup for headers and auth pages. */
+export function Logo({
+  size = 22,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <span className="bg-accent text-on-accent p-1.5 rounded-md flex items-center justify-center">
+        <LogoMark size={size} />
+      </span>
+      <span className="text-xl font-extrabold tracking-tight text-ink">
+        Q-LINE
+      </span>
+    </span>
   );
 }
 
@@ -150,28 +180,6 @@ export function EmptyTicketIllustration({ className, ...rest }: GraphicProps) {
         <path d="M122 47v5l3 2" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
         <path d="M112 75h20" stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
       </g>
-    </svg>
-  );
-}
-
-/** Vector barcode detail for the ticket-stub footer. */
-export function Barcode({ className, ...rest }: GraphicProps) {
-  const bars = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1];
-  let cursor = 0;
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 120 32"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-      {...rest}
-    >
-      {bars.map((w, i) => {
-        const x = cursor;
-        cursor += w + 2;
-        return <rect key={i} x={x} y="0" width={w} height="32" fill="currentColor" />;
-      })}
     </svg>
   );
 }
