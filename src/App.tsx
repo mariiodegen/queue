@@ -63,7 +63,7 @@ function App() {
             title: "font-bold text-ink",
             description: "text-ink-muted text-xs font-medium mt-0.5",
             actionButton:
-              "bg-accent text-on-accent font-mono text-[10px] uppercase tracking-[0.14em] font-bold px-3 py-1.5 rounded shrink-0",
+              "bg-accent text-on-accent font-mono text-[11px] uppercase tracking-[0.14em] font-bold px-3 py-1.5 rounded shrink-0",
             cancelButton: "text-ink-muted text-xs font-bold shrink-0",
             closeButton: "text-ink-muted ml-auto shrink-0",
           },

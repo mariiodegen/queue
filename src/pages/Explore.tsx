@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import ShopCard from "../components/ShopCard";
-import { Search } from "../components/icons";
+import { Search, X } from "../components/icons";
 import { EmptyState, Input } from "../components/ui";
 import { EmptyTicketIllustration } from "../components/graphics";
 import { PageError, PageLoader } from "../components/PageStates";
@@ -39,11 +39,15 @@ const Explore: React.FC = () => {
         </h1>
 
         <div className="relative mb-6 max-w-xl">
+          <label htmlFor="shop-search" className="sr-only">
+            Search shops
+          </label>
           <Search
             size={16}
             className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted"
           />
           <Input
+            id="shop-search"
             type="text"
             placeholder="Search for barbers, clinics, etc..."
             value={searchQuery}
@@ -52,10 +56,16 @@ const Explore: React.FC = () => {
           />
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="flex gap-2 overflow-x-auto pb-2"
+        >
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
               className={`px-4 py-2 rounded-lg whitespace-nowrap border font-mono text-[11px] uppercase tracking-[0.14em] font-bold transition-all ${
                 activeCategory === category
@@ -67,6 +77,25 @@ const Explore: React.FC = () => {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted font-bold">
+        <span>
+          Showing {filteredShops.length} of {shops.length}{" "}
+          {shops.length === 1 ? "shop" : "shops"}
+        </span>
+        {(searchQuery || activeCategory !== "All") && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery("");
+              setActiveCategory("All");
+            }}
+            className="flex items-center gap-1.5 text-accent hover:underline transition-colors"
+          >
+            Clear filters <X size={13} />
+          </button>
+        )}
       </div>
 
       {filteredShops.length > 0 ? (

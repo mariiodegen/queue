@@ -52,10 +52,7 @@ const QueueLoader = ({
         fullscreen ? "w-16 h-20 gap-2" : "w-11 h-14 gap-1",
       )}
     >
-      <span
-        className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"
-        aria-hidden
-      />
+      <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
       <span className="font-mono text-[8px] uppercase tracking-widest">
         {fullscreen ? "Q" : "…"}
       </span>
@@ -78,7 +75,7 @@ const QueueLoader = ({
       </div>
       <p
         className={cn(
-          "font-mono uppercase tracking-[0.28em] text-ink-muted animate-pulse",
+          "font-mono uppercase tracking-[0.28em] text-ink-muted",
           fullscreen ? "text-xs" : "text-[10px]",
         )}
       >

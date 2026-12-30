@@ -86,7 +86,7 @@ const Footer = () => {
 
           {/* Detachable partner stub */}
           <div className="lg:border-l lg:border-dashed lg:border-canvas/30 lg:pl-14 max-w-sm">
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent font-bold mb-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-accent font-bold mb-4">
               Admit one · Business
             </p>
             <h3 className="text-2xl font-extrabold tracking-tight leading-tight mb-3">
@@ -110,7 +110,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-6 border-t border-canvas/15 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-canvas/40">
+        <div className="mt-16 pt-6 border-t border-canvas/15 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-canvas/60">
           <span>© {currentYear} Q-LINE — All rights reserved</span>
           <button
             type="button"

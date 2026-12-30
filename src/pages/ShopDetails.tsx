@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { Clock, MapPin, Users, ArrowLeft } from "../components/icons";
 import { EmptyTicketIllustration } from "../components/graphics";
 import { supabase } from "../lib/supabaseClient";
@@ -17,6 +17,8 @@ const ShopDetails = () => {
   const ready = useSessionReady();
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from;
 
   const { data: shop, isLoading, error } = useGetShopQuery(id, { skip: !id });
   const [joinQueue, { isLoading: isJoining }] = useJoinQueueMutation();
@@ -99,8 +101,9 @@ const ShopDetails = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <button
-          onClick={() => navigate(-1)}
-          aria-label="Go back"
+          type="button"
+          onClick={() => navigate(from ?? "/explore")}
+          aria-label="Back to Explore"
           className="absolute top-6 left-6 bg-canvas/90 backdrop-blur border border-line p-2.5 rounded-lg text-ink hover:bg-ink hover:text-canvas transition-colors"
         >
           <ArrowLeft size={20} />
@@ -128,7 +131,7 @@ const ShopDetails = () => {
           <div className="grid grid-cols-2 gap-5 mb-10">
             <div className="bg-surface p-6 rounded-lg border border-line">
               <Users className="text-ink-muted mb-3" size={22} />
-              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em]">
+              <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em]">
                 In line
               </p>
               <p className="text-3xl font-extrabold text-ink font-mono">
@@ -137,7 +140,7 @@ const ShopDetails = () => {
             </div>
             <div className="bg-surface p-6 rounded-lg border border-line">
               <Clock className="text-ink-muted mb-3" size={22} />
-              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em]">
+              <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em]">
                 Est. wait
               </p>
               <p className="text-3xl font-extrabold text-ink font-mono">

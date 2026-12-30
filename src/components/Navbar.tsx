@@ -67,7 +67,7 @@ const Navbar = () => {
 
           {!isLoaded ? (
             <div
-              className="w-9 h-9 rounded-full bg-surface animate-pulse"
+              className="w-9 h-9 rounded-full bg-surface border border-line"
               aria-hidden
             />
           ) : (
@@ -124,7 +124,7 @@ const Navbar = () => {
             {isLoaded && (
               <SignedIn>
                 <div className="pt-3 mt-2 border-t border-line flex justify-between items-center">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted font-bold">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted font-bold">
                     Account
                   </span>
                   <ProfileMenu />

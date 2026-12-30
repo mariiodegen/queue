@@ -3,8 +3,8 @@ import { clerkAppearance } from "../lib/clerkAppearance";
 
 const UserProfilePage = () => {
   return (
-    <div className="flex justify-center p-8 bg-canvas min-h-screen">
-      <div className="w-full max-w-4xl">
+    <div className="container-page py-16 md:py-24">
+      <div className="w-full max-w-4xl mx-auto">
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent font-bold mb-2">
           Account
         </p>

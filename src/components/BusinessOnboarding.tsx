@@ -127,7 +127,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
             />
           ))}
         </div>
-        <p className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold mb-4 md:mb-5">
+        <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold mb-4 md:mb-5">
           Setup · {step}/4
         </p>
 
@@ -174,7 +174,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
       {/* Active step */}
       <div className="bg-card rounded-xl border border-line p-8 md:p-12">
         <header className="mb-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
             Step {STEPS[step - 1].num}
           </p>
           <h2 className="text-3xl font-extrabold tracking-tight text-ink">
@@ -192,7 +192,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
           <div className="space-y-5">
             <label
               htmlFor="shop-name"
-              className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
+              className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
             >
               Business name
             </label>
@@ -220,7 +220,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
             <div className="space-y-2">
               <label
                 htmlFor="shop-category"
-                className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
+                className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
               >
                 Category
               </label>
@@ -241,7 +241,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
             <div className="space-y-2">
               <label
                 htmlFor="shop-location"
-                className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
+                className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1"
               >
                 Business address
               </label>
@@ -267,7 +267,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
         {step === 3 && (
           <div className="space-y-6">
             <div className="space-y-2">
-              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1">
+              <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1">
                 Shop photo
               </p>
               <label
@@ -289,7 +289,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
                     <span className="font-mono text-xs font-bold text-ink-muted uppercase tracking-[0.14em]">
                       Upload shop photo
                     </span>
-                    <span className="block font-mono text-[10px] text-ink-muted mt-2">
+                    <span className="block font-mono text-[11px] text-ink-muted mt-2">
                       PNG or JPG · up to 5 MB
                     </span>
                   </div>
@@ -307,7 +307,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
             <div className="space-y-2">
               <label
                 htmlFor="shop-description"
-                className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1 flex items-center gap-1"
+                className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em] font-bold ml-1 flex items-center gap-1"
               >
                 <Info size={13} /> Shop description
               </label>

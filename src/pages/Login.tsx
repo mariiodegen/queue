@@ -5,7 +5,7 @@ import { Logo } from "../components/graphics";
 
 const Login = () => {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-canvas px-4 py-12">
+    <div className="container-page min-h-screen flex flex-col items-center justify-center bg-canvas py-16">
       <div className="mb-8 text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent font-bold mb-2">
           Welcome back

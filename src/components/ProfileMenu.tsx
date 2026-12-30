@@ -77,7 +77,7 @@ const ProfileMenu = () => {
             <p className="font-bold text-sm text-ink truncate">
               {user.fullName || user.username}
             </p>
-            <p className="font-mono text-[10px] text-ink-muted truncate mt-0.5">
+            <p className="font-mono text-[11px] text-ink-muted truncate mt-0.5">
               {user.primaryEmailAddress?.emailAddress ?? "Signed in"}
             </p>
           </div>

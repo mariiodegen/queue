@@ -58,7 +58,7 @@ export const AdminDash = () => {
     <div className="container-page py-16 md:py-20">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
         <div>
-          <p className="font-mono text-[10px] font-bold text-accent uppercase tracking-[0.3em] mb-3">
+          <p className="font-mono text-[11px] font-bold text-accent uppercase tracking-[0.3em] mb-3">
             Business hub
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight leading-none text-ink">

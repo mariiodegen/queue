@@ -21,7 +21,7 @@ const Badge = ({
 }: BadgeProps) => (
   <span
     className={cn(
-      "inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] font-bold px-2.5 py-1 rounded",
+      "inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] font-bold px-2.5 py-1 rounded",
       VARIANTS[variant],
       className,
     )}

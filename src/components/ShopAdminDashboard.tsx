@@ -82,7 +82,7 @@ const ShopAdminDashboard = ({ shop }: { shop: ShopRow }) => {
             className="bg-card border border-line rounded-xl p-6 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between gap-3 mb-5">
-              <p className="font-mono text-[10px] font-bold text-ink-muted uppercase tracking-[0.2em]">
+              <p className="font-mono text-[11px] font-bold text-ink-muted uppercase tracking-[0.2em]">
                 {label}
               </p>
               <span className="w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-ink-muted">
@@ -100,11 +100,11 @@ const ShopAdminDashboard = ({ shop }: { shop: ShopRow }) => {
       <section className="bg-ink text-canvas rounded-xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] font-bold text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-accent">
               Now serving
             </p>
             {currentCustomer && (
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] font-bold px-2 py-1 rounded bg-success text-white">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] font-bold px-2 py-1 rounded bg-success text-white">
                 Live
               </span>
             )}

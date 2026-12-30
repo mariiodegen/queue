@@ -81,7 +81,7 @@ const MyQueue: React.FC = () => {
       <div className="max-w-lg mx-auto">
         <div className="flex items-end justify-between mb-14">
           <div>
-            <p className="font-mono text-[10px] font-bold text-accent uppercase tracking-[0.3em] mb-3">
+            <p className="font-mono text-[11px] font-bold text-accent uppercase tracking-[0.3em] mb-3">
               Live status
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight leading-none text-ink">
@@ -98,9 +98,9 @@ const MyQueue: React.FC = () => {
             <TicketCard
               key={ticket.id}
               tear={
-                <div className="px-6 py-4 flex items-center justify-between">
+                <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[9px] text-ink-muted uppercase tracking-[0.2em]">
+                    <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em]">
                       Status
                     </p>
                     <Badge
@@ -111,7 +111,7 @@ const MyQueue: React.FC = () => {
                     </Badge>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-[9px] text-ink-muted uppercase tracking-[0.2em]">
+                    <p className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.2em]">
                       Entry time
                     </p>
                     <p className="font-mono font-bold text-sm text-ink">
@@ -122,9 +122,10 @@ const MyQueue: React.FC = () => {
                     </p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => leaveQueue(ticket.id)}
                     disabled={cancellingId === ticket.id}
-                    className="flex items-center gap-1.5 text-ink-muted hover:text-accent font-mono text-[10px] uppercase tracking-[0.14em] font-bold transition-colors disabled:opacity-50"
+                    className="w-full sm:w-auto flex items-center justify-center gap-1.5 text-ink-muted hover:text-accent font-mono text-[11px] uppercase tracking-[0.14em] font-bold transition-colors disabled:opacity-50"
                   >
                     <LogOut size={13} /> Cancel
                   </button>
@@ -148,19 +149,17 @@ const MyQueue: React.FC = () => {
               </div>
 
               <div className="py-6 text-center">
-                <span className="font-mono text-[10px] text-ink-muted uppercase tracking-[0.25em]">
+                <span className="font-mono text-[11px] text-ink-muted uppercase tracking-[0.25em]">
                   Queue position
                 </span>
-                <div className="relative inline-block">
-                  <h3 className="text-[6.5rem] font-mono font-bold leading-none text-ink tracking-tighter">
-                    {ticket.position ? `#${ticket.position}` : "—"}
-                  </h3>
-                  {ticket.status === "serving" && (
-                    <div className="absolute top-3 -right-12 bg-success text-white font-mono text-[9px] px-2 py-1 rounded font-bold uppercase tracking-wider animate-bounce">
-                      Go now
-                    </div>
-                  )}
-                </div>
+                <h3 className="text-[6.5rem] font-mono font-bold leading-none text-ink tracking-tighter">
+                  {ticket.position ? `#${ticket.position}` : "—"}
+                </h3>
+                {ticket.status === "serving" && (
+                  <span className="inline-block mt-2 bg-success text-white font-mono text-[11px] px-2.5 py-1 rounded font-bold uppercase tracking-[0.16em]">
+                    Go now
+                  </span>
+                )}
               </div>
             </TicketCard>
           ))}

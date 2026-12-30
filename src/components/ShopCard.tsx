@@ -10,7 +10,11 @@ interface ShopCardProps {
 
 const ShopCard: React.FC<ShopCardProps> = ({ shop }) => {
   return (
-    <Link to={`/shop/${shop.id}`} className="group block">
+    <Link
+      to={`/shop/${shop.id}`}
+      state={{ from: "/explore" }}
+      className="group block"
+    >
       <div className="bg-card rounded-xl border border-line overflow-hidden hover:border-ink hover:shadow-[4px_4px_0_0_var(--line)] transition-all duration-200 h-full">
         <div className="relative h-44 overflow-hidden bg-surface">
           <img
@@ -19,7 +23,7 @@ const ShopCard: React.FC<ShopCardProps> = ({ shop }) => {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute top-3 left-3">
-            <span className="bg-card/95 backdrop-blur px-2.5 py-1 rounded font-mono text-[10px] uppercase tracking-[0.14em] font-bold text-ink border border-line">
+            <span className="bg-card/95 backdrop-blur px-2.5 py-1 rounded font-mono text-[11px] uppercase tracking-[0.14em] font-bold text-ink border border-line">
               {shop.category}
             </span>
           </div>
