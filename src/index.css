@@ -136,15 +136,42 @@ body {
 }
 
 /* Hero illustration: a slow, calm shuffle toward the counter. */
-@keyframes hero-shuffle {
+@keyframes hero-shuffle-front {
   0%,
-  18%,
+  15%,
   100% {
-    transform: translateX(0);
+    transform: translate(0, 0);
   }
-  48%,
-  64% {
-    transform: translateX(10px);
+  35%,
+  55% {
+    transform: translate(18px, -2px);
+  }
+  70% {
+    transform: translate(6px, 0);
+  }
+}
+
+@keyframes hero-shuffle-mid {
+  0%,
+  20%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40%,
+  60% {
+    transform: translate(12px, -1px);
+  }
+}
+
+@keyframes hero-shuffle-back {
+  0%,
+  25%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45%,
+  65% {
+    transform: translate(8px, 0);
   }
 }
 
@@ -154,13 +181,106 @@ body {
     transform: rotate(-5deg);
   }
   50% {
-    transform: rotate(-1deg);
+    transform: rotate(1deg);
   }
 }
 
 @keyframes hero-line {
   to {
     stroke-dashoffset: -28;
+  }
+}
+
+@keyframes hero-tag-bob {
+  0%,
+  15%,
+  100% {
+    transform: rotate(7deg) translateY(0);
+  }
+  35%,
+  55% {
+    transform: rotate(4deg) translateY(-3px);
+  }
+  70% {
+    transform: rotate(6deg) translateY(-1px);
+  }
+}
+
+@keyframes hero-screen-glow {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes hero-spark {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ticket-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ticket-progress {
+  0% {
+    stroke-dasharray: 0 180;
+  }
+  45%,
+  100% {
+    stroke-dasharray: 90 180;
+  }
+}
+
+@keyframes ticket-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes admin-live-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes admin-next-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
   }
 }
 
@@ -178,20 +298,73 @@ body {
   animation: hero-ticket-sway 6s ease-in-out infinite;
 }
 
-.hero-person {
-  animation: hero-shuffle 7.5s ease-in-out infinite;
+.hero-person--1 {
+  animation: hero-shuffle-front 8s ease-in-out infinite;
 }
 
 .hero-person--2 {
-  animation-delay: 0.6s;
+  animation: hero-shuffle-mid 8s ease-in-out infinite;
+  animation-delay: 0.35s;
 }
 
 .hero-person--3 {
-  animation-delay: 1.2s;
+  animation: hero-shuffle-back 8s ease-in-out infinite;
+  animation-delay: 0.7s;
+}
+
+.hero-tag {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-tag-bob 8s ease-in-out infinite;
+}
+
+.hero-screen-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-screen-glow 3.6s ease-in-out infinite;
+}
+
+.hero-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-spark 4.5s ease-in-out infinite;
+}
+
+.hero-spark--2 {
+  animation-delay: 0.8s;
+}
+
+.hero-spark--3 {
+  animation-delay: 1.6s;
 }
 
 .hero-path {
-  animation: hero-line 2.8s linear infinite;
+  animation: hero-line 2.4s linear infinite;
+}
+
+.ticket-float {
+  animation: ticket-float 5.5s ease-in-out infinite;
+}
+
+.ticket-progress {
+  stroke-dasharray: 90 180;
+  animation: ticket-progress 4.8s ease-in-out infinite;
+}
+
+.ticket-dot-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ticket-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.admin-live {
+  animation: admin-live-breathe 2.8s ease-in-out infinite;
+}
+
+.admin-next-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: admin-next-dot 2s ease-in-out infinite;
 }
 
 .footer-ticker {
@@ -215,8 +388,18 @@ body {
   .ql-figure,
   .ql-figure > *,
   .hero-ticket,
-  .hero-person,
+  .hero-person--1,
+  .hero-person--2,
+  .hero-person--3,
+  .hero-tag,
+  .hero-screen-glow,
+  .hero-spark,
   .hero-path,
+  .ticket-float,
+  .ticket-progress,
+  .ticket-dot-glow,
+  .admin-live,
+  .admin-next-dot,
   .footer-ticker,
   .ticket-march {
     animation: none;

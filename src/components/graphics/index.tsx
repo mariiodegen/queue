@@ -84,7 +84,8 @@ export function QueueIllustration({ className, ...rest }: GraphicProps) {
       <rect x="306" y="96" width="104" height="176" rx="8" fill="var(--card)" stroke="var(--ink)" strokeWidth="2" />
       <rect x="320" y="112" width="76" height="58" rx="4" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
       <path d="M358 112v58" stroke="var(--line)" strokeWidth="1.25" />
-      <circle cx="344" cy="140" r="6" fill="var(--accent)" />
+      <circle cx="344" cy="140" r="10" fill="var(--accent)" className="hero-screen-glow" />
+      <circle cx="344" cy="140" r="6" fill="var(--accent)" className="hero-screen-dot" />
       <path d="M336 196h44M336 208h32M336 220h40" stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
       <rect x="292" y="252" width="132" height="20" rx="4" fill="var(--ink)" />
       <text
@@ -125,20 +126,24 @@ export function QueueIllustration({ className, ...rest }: GraphicProps) {
       {/* three people in line, front person stepping forward */}
       <g className="hero-person hero-person--3"><Person x={76} y={200} scale={0.9} accent={false} /></g>
       <g className="hero-person hero-person--2"><Person x={146} y={200} scale={0.95} accent={false} /></g>
-      <g className="hero-person hero-person--1"><Person x={220} y={196} scale={1} accent /></g>
-
-      {/* number tag on front person */}
-      <g transform="rotate(7 244 172)">
-        <rect x="222" y="156" width="44" height="30" rx="4" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
-        <text x="244" y="176" textAnchor="middle" fontFamily="'Space Mono', monospace" fontSize="14" fontWeight="700" fill="var(--accent)">
-          #04
-        </text>
+      <g className="hero-person hero-person--1">
+        <Person x={220} y={196} scale={1} accent />
+        <g className="hero-tag" transform="rotate(7 244 172)">
+          <rect x="222" y="156" width="44" height="30" rx="4" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
+          <text x="244" y="176" textAnchor="middle" fontFamily="'Space Mono', monospace" fontSize="14" fontWeight="700" fill="var(--accent)">
+            #04
+          </text>
+        </g>
       </g>
 
       {/* small decorative spark marks */}
-      <path d="M52 68v12M46 74h12" stroke="var(--accent)" strokeWidth="1.75" strokeLinecap="round" />
-      <circle cx="112" cy="52" r="3" fill="var(--highlight)" />
-      <path d="M270 48l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="var(--highlight)" />
+      <g className="hero-spark hero-spark--1">
+        <path d="M52 68v12M46 74h12" stroke="var(--accent)" strokeWidth="1.75" strokeLinecap="round" />
+      </g>
+      <circle cx="112" cy="52" r="3" fill="var(--highlight)" className="hero-spark hero-spark--2" />
+      <g className="hero-spark hero-spark--3">
+        <path d="M270 48l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="var(--highlight)" />
+      </g>
     </svg>
   );
 }
@@ -216,6 +221,7 @@ export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
       <circle cx="266" cy="50" r="6" fill="var(--line)" />
 
       {/* ticket */}
+      <g className="ticket-float">
       <rect x="40" y="74" width="228" height="240" rx="12" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
       <rect x="56" y="90" width="64" height="20" rx="4" fill="var(--accent)" />
       <text x="65" y="104" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--on-accent)">
@@ -244,9 +250,10 @@ export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
 
       {/* status timeline */}
       <path d="M70 266h180" stroke="var(--line)" strokeWidth="2" />
-      <path d="M70 266h90" stroke="var(--accent)" strokeWidth="2" />
+      <path d="M70 266h90" stroke="var(--accent)" strokeWidth="2" className="ticket-progress" />
       <circle cx="70" cy="266" r="7" fill="var(--accent)" />
-      <circle cx="160" cy="266" r="7" fill="var(--card)" stroke="var(--accent)" strokeWidth="2" />
+      <circle cx="160" cy="266" r="11" fill="var(--accent)" className="ticket-dot-glow" />
+      <circle cx="160" cy="266" r="7" fill="var(--card)" stroke="var(--accent)" strokeWidth="2" className="ticket-dot" />
       <circle cx="250" cy="266" r="7" fill="var(--card)" stroke="var(--line)" strokeWidth="2" />
       <text x="70" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink)">
         JOINED
@@ -257,6 +264,7 @@ export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
       <text x="250" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
         SERVED
       </text>
+      </g>
 
       <text x="154" y="356" textAnchor="middle" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--ink-muted)">
         Show this at the counter
@@ -288,10 +296,13 @@ export function AdminPreview({ className, ...rest }: GraphicProps) {
       <text x="54" y="34" fontFamily={mono} fontSize="10" fontWeight="700" letterSpacing="1.5" fill="var(--ink)">
         THE RAZOR&apos;S EDGE
       </text>
-      <rect x="362" y="20" width="56" height="20" rx="10" fill="var(--success)" fillOpacity="0.14" />
-      <text x="390" y="34" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1.5" fill="var(--success)">
-        LIVE
-      </text>
+      <g className="admin-live">
+        <rect x="362" y="20" width="56" height="20" rx="10" fill="var(--success)" fillOpacity="0.14" />
+        <circle cx="372" cy="30" r="2.5" fill="var(--success)" />
+        <text x="394" y="34" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1.5" fill="var(--success)">
+          LIVE
+        </text>
+      </g>
       <path d="M8 54h430" stroke="var(--line)" strokeWidth="1.5" />
 
       {/* Now serving */}
@@ -319,9 +330,19 @@ export function AdminPreview({ className, ...rest }: GraphicProps) {
       </text>
       {rows.map((row, i) => {
         const y = 110 + i * 52;
+        const next = i === 0;
         return (
-          <g key={row.num}>
-            <rect x="222" y={y} width="196" height="44" rx="8" fill="var(--surface)" stroke="var(--line)" />
+          <g key={row.num} className={next ? "admin-row-next" : undefined}>
+            <rect
+              x="222"
+              y={y}
+              width="196"
+              height="44"
+              rx="8"
+              fill={next ? "var(--card)" : "var(--surface)"}
+              stroke={next ? "var(--accent)" : "var(--line)"}
+              strokeOpacity={next ? 0.35 : 1}
+            />
             <rect x="232" y={y + 8} width="28" height="28" rx="6" fill="var(--card)" stroke="var(--line)" />
             <text x="246" y={y + 26} textAnchor="middle" fontFamily={mono} fontSize="10" fontWeight="700" fill="var(--ink)">
               {row.num}
@@ -332,6 +353,7 @@ export function AdminPreview({ className, ...rest }: GraphicProps) {
             <text x="270" y={y + 34} fontFamily={mono} fontSize="8" fill="var(--ink-muted)">
               {row.time}
             </text>
+            {next && <circle cx="404" cy={y + 22} r="3" fill="var(--accent)" className="admin-next-dot" />}
           </g>
         );
       })}
