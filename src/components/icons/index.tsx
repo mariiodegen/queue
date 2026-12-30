@@ -98,6 +98,12 @@ export const LogOut = (p: IconProps) =>
     <path d="M20 12H9" />
   </>);
 
+export const User = (p: IconProps) =>
+  base(p, <>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1" />
+  </>);
+
 export const Users = (p: IconProps) =>
   base(p, <>
     <path d="M16.5 20v-1.25A3.25 3.25 0 0 0 13.25 15.5h-5.5a3.25 3.25 0 0 0-3.25 3.25V20" />

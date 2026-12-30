@@ -12,10 +12,10 @@ export const clerkAppearance = {
   elements: {
     card: {
       backgroundColor: "var(--card)",
-      boxShadow: "6px 6px 0 0 var(--ink)",
-      border: "2px solid var(--ink)",
+      boxShadow: "4px 4px 0 0 var(--line)",
+      border: "1px solid var(--line)",
       borderRadius: "0.75rem",
-      padding: "2rem",
+      padding: "1.75rem",
       width: "100%",
       color: "var(--ink)",
     },

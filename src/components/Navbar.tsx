@@ -1,8 +1,8 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { SignedIn, SignedOut, UserButton, useAuth } from "@clerk/clerk-react";
-import { LayoutDashboard } from "./icons";
+import { Link, NavLink } from "react-router-dom";
+import { SignedIn, SignedOut, useAuth } from "@clerk/clerk-react";
 import { Logo } from "./graphics";
 import ThemeToggle from "./ThemeToggle";
+import ProfileMenu from "./ProfileMenu";
 import { buttonClasses } from "./ui";
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
@@ -12,7 +12,6 @@ const linkClasses = ({ isActive }: { isActive: boolean }) =>
   ].join(" ");
 
 const Navbar = () => {
-  const navigate = useNavigate();
   const { isLoaded } = useAuth();
 
   return (
@@ -39,30 +38,7 @@ const Navbar = () => {
         ) : (
           <>
             <SignedIn>
-              <UserButton
-                appearance={{
-                  elements: {
-                    userButtonPopoverCard: {
-                      width: "240px",
-                      maxWidth: "240px",
-                      borderRadius: "0.75rem",
-                      border: "1px solid var(--line)",
-                      backgroundColor: "var(--card)",
-                    },
-                    userButtonMenuItem__manageAccount: { display: "none" },
-                    userButtonPopoverFooter: { display: "none" },
-                    userButtonAvatarBox: { border: "2px solid var(--accent)" },
-                  },
-                }}
-              >
-                <UserButton.MenuItems>
-                  <UserButton.Action
-                    label="Business Hub"
-                    labelIcon={<LayoutDashboard size={16} />}
-                    onClick={() => navigate("/admin")}
-                  />
-                </UserButton.MenuItems>
-              </UserButton>
+              <ProfileMenu />
             </SignedIn>
 
             <SignedOut>
