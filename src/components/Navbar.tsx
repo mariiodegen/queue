@@ -34,7 +34,7 @@ const Navbar = () => {
 
         <SignedIn>
           <NavLink to="/my-queue" className={linkClasses}>
-            My Spots
+            My Queue
           </NavLink>
         </SignedIn>
 

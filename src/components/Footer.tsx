@@ -59,7 +59,7 @@ const Footer = () => {
                 Explore
               </Link>
               <Link to="/my-queue" className="text-canvas/70 hover:text-accent transition-colors">
-                My spots
+                My Queue
               </Link>
               <Link to="/login" className="text-canvas/70 hover:text-accent transition-colors">
                 Sign in

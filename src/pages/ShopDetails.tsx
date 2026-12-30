@@ -61,7 +61,7 @@ const ShopDetails = () => {
       }).unwrap();
 
       toast.success("You're in line!", {
-        description: "Track your spot under My Spots.",
+        description: "Track your place in line under My Queue.",
       });
       navigate("/my-queue");
     } catch (err) {

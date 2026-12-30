@@ -13,7 +13,7 @@ const Login = () => {
           Q-LINE
         </h1>
         <p className="text-ink-muted font-medium mt-1">
-          Manage your spots with ease
+          Manage your queue with ease
         </p>
       </div>
 

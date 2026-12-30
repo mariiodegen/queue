@@ -14,7 +14,7 @@ const STEPS = [
     num: "02",
     icon: Ticket,
     title: "Join in one tap",
-    text: "Grab your spot in line from wherever you are. No paper tickets.",
+    text: "Grab your place in line from wherever you are. No paper tickets.",
   },
   {
     num: "03",
@@ -50,7 +50,7 @@ const Home = () => {
 
             <p className="max-w-lg text-lg text-ink-muted font-medium mb-10 leading-relaxed">
               The digital queue for busy people. Join lines from your phone,
-              track your spot in real time, and show up exactly when it's your
+              track your place in real time, and show up exactly when it's your
               turn.
             </p>
 

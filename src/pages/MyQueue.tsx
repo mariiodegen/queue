@@ -25,7 +25,7 @@ const MyQueue: React.FC = () => {
 
   const leaveQueue = (bookingId: string) => {
     toast.warning("Leave this line?", {
-      description: "You'll lose your spot and have to join again.",
+      description: "You'll lose your place in line and have to join again.",
       duration: 8000,
       action: {
         label: "Leave",
@@ -84,7 +84,7 @@ const MyQueue: React.FC = () => {
             Live status
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight leading-none text-ink">
-            Your spots
+            Your queue
           </h1>
         </div>
         <div className="bg-ink text-canvas w-10 h-10 flex items-center justify-center rounded-lg font-mono font-bold text-lg">
