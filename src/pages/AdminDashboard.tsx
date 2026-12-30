@@ -1,102 +1,62 @@
+import { useEffect, useRef } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { useState, useEffect, useCallback } from "react";
-import { supabase } from "../lib/supabaseClient";
-import { useSessionReady } from "../lib/session-context";
 import { toast } from "sonner";
-import { AlertTriangle } from "lucide-react";
 import BusinessOnboarding from "../components/BusinessOnboarding";
 import ShopAdminDashboard from "../components/ShopAdminDashboard";
-import { Button, EmptyState, QueueLoader } from "../components/ui";
-import type { Shop } from "../types/queue";
+import { PageError, PageLoader } from "../components/PageStates";
+import { useSessionReady } from "../lib/session-context";
+import { errorMessage } from "../lib/errorMessage";
+import {
+  useGetMyShopQuery,
+  useSyncProfileMutation,
+} from "../store/api";
 
 export const AdminDash = () => {
-  const { user, isLoaded } = useUser();
+  const { user } = useUser();
   const ready = useSessionReady();
-  const [shop, setShop] = useState<Shop | null>(null);
-  const [checking, setChecking] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
+  const [syncProfile] = useSyncProfileMutation();
+  const syncedFor = useRef<string | null>(null);
 
-  const initializeAdmin = useCallback(async () => {
-    if (!isLoaded || !ready) return;
-    if (!user) {
-      setChecking(false);
-      return;
-    }
-
-    setChecking(true);
-    setLoadError(null);
-
-    try {
-      // Sync the profile first with Clerk
-      const { error: profileError } = await supabase.from("profiles").upsert({
-        id: user.id,
-        full_name: user.fullName,
-        avatar_url: user.imageUrl,
-      });
-      if (profileError) {
-        // Non-fatal: profile sync failing shouldn't block the dashboard
-        toast.warning("Couldn't sync your profile", {
-          description: profileError.message,
-        });
-      }
-
-      // Check if profile already has a shop.
-      // maybeSingle: 0 rows is expected for new users, not an error.
-      const { data, error } = await supabase
-        .from("shops")
-        .select("*")
-        .eq("owner_id", user.id)
-        .maybeSingle();
-
-      if (error) throw error;
-      setShop(data ?? null);
-    } catch (err) {
-      setLoadError(
-        err instanceof Error ? err.message : "Could not load your business.",
-      );
-    } finally {
-      setChecking(false);
-    }
-  }, [isLoaded, ready, user]);
+  const {
+    data: shop,
+    isLoading,
+    error,
+    refetch,
+  } = useGetMyShopQuery(user?.id ?? "", { skip: !user || !ready });
 
   useEffect(() => {
-    initializeAdmin();
-  }, [initializeAdmin, reloadKey]);
+    if (!ready || !user || syncedFor.current === user.id) return;
+    syncedFor.current = user.id;
+    syncProfile({
+      id: user.id,
+      fullName: user.fullName,
+      avatarUrl: user.imageUrl,
+    })
+      .unwrap()
+      .catch((err) => {
+        toast.warning("Couldn't sync your profile", {
+          description: errorMessage(err),
+        });
+      });
+  }, [ready, user, syncProfile]);
 
-  // To prevents the blank screen and handles your loading
-  if (!isLoaded || checking) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <QueueLoader label="Setting up your hub…" />
-      </div>
-    );
-  }
+  if (!ready || isLoading) return <PageLoader label="Setting up your hub…" />;
 
-  if (loadError)
+  if (error)
     return (
-      <div className="flex min-h-screen items-center justify-center p-6">
-        <EmptyState
-          icon={<AlertTriangle size={36} />}
-          title="Couldn't load your business"
-          description={loadError}
-          action={
-            <Button onClick={() => setReloadKey((k) => k + 1)}>
-              Try again
-            </Button>
-          }
-        />
-      </div>
+      <PageError
+        title="Couldn't load your business"
+        message={errorMessage(error)}
+        onRetry={() => void refetch()}
+      />
     );
 
   return (
-    <div className="p-6 min-h-screen">
+    <div className="container-page py-16 md:py-20">
       {shop ? (
-        // Pass the shop data as a prop
         <ShopAdminDashboard shop={shop} />
       ) : (
-        // On success, reloading the page to trigger the fetch
-        <BusinessOnboarding onComplete={() => window.location.reload()} />
+        <BusinessOnboarding onComplete={() => void refetch()} />
       )}
     </div>
   );

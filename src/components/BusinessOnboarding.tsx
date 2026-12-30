@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
-import { supabase } from "../lib/supabaseClient";
 import {
   Store,
   MapPin,
@@ -8,24 +7,31 @@ import {
   CheckCircle2,
   Camera,
   Info,
-} from "lucide-react";
+} from "./icons";
 import { SHOP_CATEGORIES } from "../lib/constants";
 import { toast } from "sonner";
+import { errorMessage } from "../lib/errorMessage";
 import { Badge, Button, Textarea, inputClasses } from "./ui";
+import { useCreateShopMutation } from "../store/api";
 
 interface OnboardingProps {
   onComplete: () => void;
 }
 
 const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
-  const { user } = useUser(); // This gives the user.id, user.fullName, etc from Clerk.
+  const { user } = useUser();
+  const [createShop, { isLoading: submitting }] = useCreateShopMutation();
   const [step, setStep] = useState(1);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<{
+    name: string;
+    category: string;
+    location: string;
+    description: string;
+  }>({
     name: "",
-    category: "",
+    category: SHOP_CATEGORIES[0],
     location: "",
     description: "",
   });
@@ -61,79 +67,46 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
       return;
     }
 
-    setSubmitting(true);
     try {
-      // Uploading Image — must live in the user's own folder:
-      // RLS/storage policies only allow "<clerk_uid>/<filename>"
-      const fileName = `${user.id}/${Date.now()}`;
-      const { error: uploadError } = await supabase.storage
-        .from("shop-images")
-        .upload(fileName, imageFile);
-
-      if (uploadError) throw uploadError;
-
-      // Get the specific string URL
-      const { data: urlData } = supabase.storage
-        .from("shop-images")
-        .getPublicUrl(fileName);
-
-      if (!urlData?.publicUrl) {
-        throw new Error("Could not build the image URL");
-      }
-
-      const publicUrl = urlData.publicUrl;
-
-      // Insert into Database
-      const { error: dbError } = await supabase.from("shops").insert([
-        {
-          owner_id: user.id,
-          name: formData.name,
-          category: formData.category,
-          location: formData.location,
-          description: formData.description,
-          image_url: publicUrl, // Saving the string link
-        },
-      ]);
-
-      if (dbError) throw dbError;
+      await createShop({
+        ownerId: user.id,
+        ...formData,
+        imageFile,
+      }).unwrap();
 
       toast.success("Business created!", { description: "Welcome to Q-LINE." });
       onComplete();
     } catch (error) {
       toast.error("Failed to create business", {
-        description: error instanceof Error ? error.message : undefined,
+        description: errorMessage(error),
       });
-    } finally {
-      setSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-2xl mx-auto mt-12 p-7 md:p-9 bg-card rounded-xl border-2 border-ink shadow-[6px_6px_0_0_var(--ink)]">
-      {/* Progress Bar */}
-      <div className="flex gap-2 mb-8">
+    <div className="max-w-2xl mx-auto my-10 p-8 md:p-12 bg-card rounded-xl border border-line">
+      <div className="flex gap-2 mb-10">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
             className={`h-1.5 flex-1 rounded transition-all duration-500 ${step >= i ? "bg-accent" : "bg-line"}`}
           />
         ))}
-        <span className="font-mono text-[10px] text-ink-muted self-center ml-2">
+        <span className="font-mono text-[10px] text-ink-muted self-center ml-3">
           {step}/4
         </span>
       </div>
 
-      {/* STEP 1: NAME */}
       {step === 1 && (
-        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
+        <div className="space-y-7">
           <header>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
               Step 01
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-ink">
               The basics
             </h2>
-            <p className="text-ink-muted font-medium text-lg">
+            <p className="text-ink-muted font-medium text-lg mt-1">
               What's the name of your business?
             </p>
           </header>
@@ -163,21 +136,20 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
         </div>
       )}
 
-      {/* STEP 2: DETAILS */}
       {step === 2 && (
-        <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
+        <div className="space-y-7">
           <header>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
               Step 02
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-ink">
               Location
             </h2>
-            <p className="text-ink-muted font-medium text-lg">
+            <p className="text-ink-muted font-medium text-lg mt-1">
               Help customers find you.
             </p>
           </header>
-          <div className="space-y-4">
+          <div className="space-y-5">
             <select
               className={inputClasses + " cursor-pointer font-bold"}
               value={formData.category}
@@ -215,22 +187,21 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
         </div>
       )}
 
-      {/* STEP 3: PHOTO & DESCRIPTION */}
       {step === 3 && (
-        <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
+        <div className="space-y-7">
           <header>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
               Step 03
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-ink">
               Shop profile
             </h2>
-            <p className="text-ink-muted font-medium text-lg">
+            <p className="text-ink-muted font-medium text-lg mt-1">
               Make a great first impression.
             </p>
           </header>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div
               onClick={() => document.getElementById("fileInput")?.click()}
               className="relative w-full h-48 border-2 border-dashed border-line rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-accent transition-colors overflow-hidden bg-surface group"
@@ -244,7 +215,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
               ) : (
                 <div className="text-center">
                   <Camera
-                    className="mx-auto text-ink-muted mb-2 group-hover:text-accent transition-colors"
+                    className="mx-auto text-ink-muted mb-3 group-hover:text-accent transition-colors"
                     size={30}
                   />
                   <p className="font-mono text-xs font-bold text-ink-muted uppercase tracking-[0.14em]">
@@ -287,11 +258,10 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
         </div>
       )}
 
-      {/* STEP 4: REVIEW */}
       {step === 4 && (
-        <div className="text-center space-y-6 animate-in zoom-in-95">
+        <div className="text-center space-y-7">
           <header>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent font-bold mb-3">
               Step 04
             </p>
             <h2 className="text-3xl font-extrabold tracking-tight text-ink">
@@ -302,7 +272,6 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
             </p>
           </header>
 
-          {/* Shop Card Preview */}
           <div className="bg-card border border-line rounded-xl overflow-hidden text-left mx-auto max-w-sm">
             <div className="h-40 bg-surface">
               {preview && (
@@ -313,9 +282,9 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
                 />
               )}
             </div>
-            <div className="p-4 space-y-1">
+            <div className="p-5 space-y-2">
               <div className="flex justify-between items-start gap-2">
-                <h3 className="font-extrabold text-lg tracking-tight">
+                <h3 className="font-extrabold text-lg tracking-tight text-ink">
                   {formData.name}
                 </h3>
                 <Badge variant="accent">{formData.category}</Badge>
@@ -334,7 +303,7 @@ const BusinessOnboarding = ({ onComplete }: OnboardingProps) => {
               Back
             </Button>
             <Button
-              onClick={() => handleSubmit()}
+              onClick={handleSubmit}
               disabled={submitting}
               size="lg"
               className="flex-[2]"

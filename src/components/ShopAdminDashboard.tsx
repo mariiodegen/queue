@@ -1,158 +1,80 @@
-import { useState, useEffect, useCallback } from "react";
-import { supabase } from "../lib/supabaseClient";
-import type { Shop, Booking } from "../types/queue";
-import { Users, Clock, Play, CheckCircle, AlertTriangle } from "lucide-react";
+import { Users, Clock, Play, CheckCircle } from "./icons";
 import { toast } from "sonner";
 import { estimateWaitMinutes } from "../lib/wait";
-import { Badge, Button, EmptyState, QueueLoader } from "./ui";
+import { errorMessage } from "../lib/errorMessage";
+import { Badge, Button } from "./ui";
+import { PageError, PageLoader } from "./PageStates";
+import type { ShopRow } from "../types/database.types";
+import {
+  useCallNextMutation,
+  useFinishSessionMutation,
+  useGetShopQueueQuery,
+} from "../store/api";
 
-const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
-  const [queue, setQueue] = useState<Booking[]>([]);
-  const [currentCustomer, setCurrentCustomer] = useState<Booking | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+const ShopAdminDashboard = ({ shop }: { shop: ShopRow }) => {
+  const { data: queueData, isLoading, error, refetch } = useGetShopQueueQuery(shop.id);
+  const [callNext, { isLoading: calling }] = useCallNextMutation();
+  const [finishSession, { isLoading: finishing }] = useFinishSessionMutation();
 
-  const fetchQueue = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("bookings")
-      .select("*")
-      .eq("shop_id", shop.id)
-      .in("status", ["waiting", "serving"])
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      setLoadError(error.message);
-      return;
-    }
-
-    const serving = data.find((b) => b.status === "serving");
-    const waiting = data.filter((b) => b.status === "waiting");
-
-    setCurrentCustomer(serving || null);
-    setQueue(waiting);
-    setLoadError(null);
-    setLoading(false);
-  }, [shop.id]);
-
-  useEffect(() => {
-    fetchQueue();
-
-    const channel = supabase
-      .channel(`shop-queue-${shop.id}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "bookings",
-          filter: `shop_id=eq.${shop.id}`,
-        },
-        () => fetchQueue(),
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [fetchQueue, shop.id]);
+  const currentCustomer = queueData?.serving ?? null;
+  const queue = queueData?.waiting ?? [];
+  const busy = calling || finishing;
 
   const handleNextCustomer = async () => {
     if (queue.length === 0 || busy) return;
-    setBusy(true);
-
     try {
-      // Security-definer RPC: completes whoever is being served,
-      // then serves the oldest waiting customer — atomically.
-      const { error } = await supabase.rpc("call_next", {
-        p_shop_id: shop.id,
-      });
-      if (error) throw error;
-
-      await fetchQueue();
+      await callNext(shop.id).unwrap();
     } catch (err) {
       toast.error("Couldn't call the next customer", {
-        description: err instanceof Error ? err.message : undefined,
+        description: errorMessage(err),
       });
-      await fetchQueue();
-    } finally {
-      setBusy(false);
     }
   };
 
-  // To remove current customer from queue
   const handleFinishSession = async () => {
     if (!currentCustomer || busy) return;
-    setBusy(true);
-
     try {
-      const { error } = await supabase.rpc("finish_session", {
-        p_shop_id: shop.id,
-      });
-      if (error) throw error;
-      await fetchQueue();
+      await finishSession(shop.id).unwrap();
     } catch (err) {
       toast.error("Couldn't finish the session", {
-        description: err instanceof Error ? err.message : undefined,
+        description: errorMessage(err),
       });
-    } finally {
-      setBusy(false);
     }
   };
 
-  if (loading)
-    return (
-      <div className="py-16">
-        <QueueLoader label="Loading queue…" />
-      </div>
-    );
+  if (isLoading) return <PageLoader label="Loading queue…" />;
 
-  if (loadError)
+  if (error)
     return (
-      <div className="py-16">
-        <EmptyState
-          icon={<AlertTriangle size={36} />}
-          title="Couldn't load the queue"
-          description={loadError}
-          action={
-            <Button
-              onClick={() => {
-                setLoading(true);
-                fetchQueue();
-              }}
-            >
-              Try again
-            </Button>
-          }
-        />
-      </div>
+      <PageError
+        title="Couldn't load the queue"
+        message={errorMessage(error)}
+        onRetry={() => void refetch()}
+      />
     );
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
-      {/* Header section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
-        {/* Shop info */}
-        <div className="flex items-center gap-4">
+    <div className="max-w-6xl mx-auto space-y-10">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <div className="flex items-center gap-5">
           <img
             src={shop.image_url}
-            className="w-16 h-16 rounded-lg object-cover border-2 border-ink"
+            className="w-16 h-16 rounded-lg object-cover border border-line"
             alt={shop.name}
           />
           <div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink">
               {shop.name}
             </h1>
-            <p className="text-ink-muted font-medium flex items-center gap-2 text-sm mt-1">
+            <p className="text-ink-muted font-medium flex items-center gap-2 text-sm mt-1.5">
               <Badge variant="accent">{shop.category}</Badge>• {shop.location}
             </p>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="flex gap-3">
-          <div className="bg-card px-4 py-3 rounded-lg border border-line flex items-center gap-3">
-            <span className="bg-accent text-on-accent p-2 rounded">
+        <div className="flex gap-4">
+          <div className="bg-card px-5 py-3.5 rounded-lg border border-line flex items-center gap-3">
+            <span className="bg-surface text-ink p-2 rounded">
               <Users size={16} />
             </span>
             <div>
@@ -164,8 +86,8 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
               </p>
             </div>
           </div>
-          <div className="bg-card px-4 py-3 rounded-lg border border-line flex items-center gap-3">
-            <span className="bg-success text-white p-2 rounded">
+          <div className="bg-card px-5 py-3.5 rounded-lg border border-line flex items-center gap-3">
+            <span className="bg-surface text-ink p-2 rounded">
               <Clock size={16} />
             </span>
             <div>
@@ -180,20 +102,19 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Now serving panel */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1">
-          <div className="bg-ink text-canvas p-7 rounded-xl border-2 border-ink shadow-[6px_6px_0_0_var(--line)] h-full">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-highlight mb-5">
+          <div className="bg-ink text-canvas p-8 rounded-xl border border-ink h-full">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-canvas/60 mb-6">
               Now serving
             </h3>
             {currentCustomer ? (
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div>
                   <h2 className="text-3xl font-extrabold tracking-tight">
-                    {currentCustomer.customer_name}
+                    {currentCustomer.customer_name || "Guest"}
                   </h2>
-                  <p className="text-canvas/60 font-mono text-sm mt-1">
+                  <p className="text-canvas/60 font-mono text-sm mt-2">
                     Started at{" "}
                     {new Date(currentCustomer.created_at).toLocaleTimeString(
                       [],
@@ -210,10 +131,10 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
                 </button>
               </div>
             ) : (
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div className="flex items-center gap-3 text-canvas/60">
                   <span className="w-10 h-10 rounded-lg bg-canvas/10 flex items-center justify-center">
-                    <Play size={18} />
+                    <Play size={16} />
                   </span>
                   <p className="font-medium italic text-sm">
                     No one is being served
@@ -231,11 +152,10 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
           </div>
         </div>
 
-        {/* Waitlist Section */}
         <div className="lg:col-span-2">
           <div className="bg-card border border-line rounded-xl overflow-hidden">
-            <div className="p-5 border-b border-line flex justify-between items-center">
-              <h3 className="font-extrabold text-lg tracking-tight">
+            <div className="p-6 border-b border-line flex justify-between items-center">
+              <h3 className="font-extrabold text-lg tracking-tight text-ink">
                 Upcoming waitlist
               </h3>
               <Badge variant="success">Live</Badge>
@@ -245,7 +165,7 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
                 queue.map((customer, index) => (
                   <div
                     key={customer.id}
-                    className="p-5 flex items-center justify-between hover:bg-surface/60 transition-colors"
+                    className="p-6 flex items-center justify-between hover:bg-surface/60 transition-colors"
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-9 h-9 border border-line bg-surface rounded flex items-center justify-center font-mono font-bold text-sm">
@@ -253,7 +173,7 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
                       </div>
                       <div>
                         <p className="font-bold text-ink">
-                          {customer.customer_name}
+                          {customer.customer_name || "Guest"}
                         </p>
                         <p className="font-mono text-xs text-ink-muted">
                           Joined at{" "}
@@ -267,10 +187,8 @@ const ShopAdminDashboard = ({ shop }: { shop: Shop }) => {
                   </div>
                 ))
               ) : (
-                <div className="p-12 text-center">
-                  <p className="text-ink-muted font-medium">
-                    Waitlist is empty.
-                  </p>
+                <div className="p-12 text-center text-ink-muted font-medium">
+                  Waitlist is empty.
                 </div>
               )}
             </div>

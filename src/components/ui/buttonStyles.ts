@@ -8,7 +8,7 @@ const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-accent text-on-accent shadow-[3px_3px_0_0_var(--ink)] hover:bg-accent-hover hover:shadow-[4px_4px_0_0_var(--ink)]",
   outline:
-    "border-2 border-ink text-ink bg-transparent hover:bg-ink hover:text-canvas shadow-[3px_3px_0_0_var(--line)] hover:shadow-[4px_4px_0_0_var(--line)]",
+    "border border-line text-ink bg-card hover:border-ink hover:bg-surface",
   ghost: "text-ink-muted hover:text-ink bg-transparent",
 };
 

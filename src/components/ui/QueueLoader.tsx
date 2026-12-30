@@ -1,6 +1,6 @@
-import { UserRound } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "../../lib/cn";
+import { FigureGlyph } from "../graphics";
 
 interface QueueLoaderProps {
   label?: string;
@@ -21,7 +21,7 @@ const QueueLoader = ({
 }: QueueLoaderProps) => {
   const fullscreen = variant === "fullscreen";
   const figureSize = fullscreen ? "w-8 h-8" : "w-6 h-6";
-  const iconSize = fullscreen ? 32 : 24;
+  const glyphSize = fullscreen ? 32 : 24;
   const step = fullscreen ? "3rem" : "2.25rem"; // figure width + gap
 
   const figures = (
@@ -35,10 +35,10 @@ const QueueLoader = ({
           className={cn("ql-figure shrink-0", figureSize)}
           style={{ animationDelay: delay }}
         >
-          <UserRound
-            size={iconSize}
+          <FigureGlyph
+            width={glyphSize}
+            height={glyphSize}
             className="text-ink-muted"
-            strokeWidth={1.75}
           />
         </span>
       ))}
@@ -48,12 +48,12 @@ const QueueLoader = ({
   const counter = (
     <div
       className={cn(
-        "relative z-10 bg-ink text-canvas rounded-lg flex flex-col items-center justify-center border-2 border-ink",
+        "relative z-10 bg-ink text-canvas rounded-lg flex flex-col items-center justify-center border border-ink",
         fullscreen ? "w-16 h-20 gap-2" : "w-11 h-14 gap-1",
       )}
     >
       <span
-        className="w-1.5 h-1.5 rounded-full bg-highlight animate-pulse"
+        className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"
         aria-hidden
       />
       <span className="font-mono text-[8px] uppercase tracking-widest">

@@ -11,9 +11,52 @@
       rel="stylesheet"
     />
     <title>Q-line</title>
+    <script>
+      // Apply the theme before first paint so the boot splash never flashes white.
+      (function () {
+        try {
+          var stored = localStorage.getItem("q-line-theme");
+          var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.dataset.bootTheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root { --boot-canvas: #faf8f3; --boot-ink: #1b1815; --boot-accent: #d63b20; --boot-muted: #7b7265; }
+      html.dark { --boot-canvas: #15130f; --boot-ink: #f3eee1; --boot-accent: #ff5c3d; --boot-muted: #a79d8b; }
+      html, body { margin: 0; background: var(--boot-canvas); color: var(--boot-ink); }
+      #boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+      #boot .mark { background: var(--boot-accent); color: var(--boot-canvas); width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; }
+      #boot .name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+      #boot .line { display: flex; align-items: center; gap: 12px; }
+      #boot .counter { width: 44px; height: 52px; border-radius: 8px; background: var(--boot-ink); color: var(--boot-canvas); display: grid; place-items: center; font: 700 11px/1 "Space Mono", monospace; }
+      #boot .dots { display: flex; gap: 10px; }
+      #boot .dot { width: 22px; height: 22px; border: 2px solid var(--boot-muted); border-radius: 50%; animation: boot-step 1.8s ease-in-out infinite; }
+      #boot .dot:nth-child(2) { animation-delay: 0.2s; }
+      #boot .dot:nth-child(3) { animation-delay: 0.4s; }
+      #boot .label { font: 700 10px/1 "Space Mono", monospace; letter-spacing: 0.28em; text-transform: uppercase; color: var(--boot-muted); }
+      @keyframes boot-step { 0%, 100% { transform: translateX(0); opacity: 1; } 60% { transform: translateX(-10px); opacity: 0.4; } }
+      @media (prefers-reduced-motion: reduce) { #boot .dot { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot">
+        <div class="mark">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4h15A2.5 2.5 0 0 1 24 6.5V9a2.5 2.5 0 0 0 0 5v2.5A2.5 2.5 0 0 1 21.5 19h-15A2.5 2.5 0 0 1 4 16.5V14a2.5 2.5 0 0 0 0-5Z" fill="currentColor" />
+            <path d="M10 4v3M10 11v3M10 19v3" stroke="var(--boot-canvas)" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="name">Q-LINE</span>
+        <div class="line">
+          <div class="counter">Q</div>
+          <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <span class="label">Getting your place in line…</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

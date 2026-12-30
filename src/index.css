@@ -27,19 +27,19 @@
 
 :root {
   color-scheme: light;
-  /* warm newsprint paper */
-  --canvas: #f6f1e6;
-  --surface: #efe8d9;
-  --card: #fffdf7;
+  /* warm off-white paper */
+  --canvas: #faf8f3;
+  --surface: #f2eee5;
+  --card: #fffefa;
   --ink: #1b1815;
-  --ink-muted: #6f6759;
-  --line: #ded4c0;
-  /* ticket vermilion */
-  --accent: #e03e1f;
-  --accent-hover: #c4341a;
-  --on-accent: #fffdf7;
+  --ink-muted: #797166;
+  --line: #e4ded2;
+  /* ticket vermilion — used sparingly */
+  --accent: #d63b20;
+  --accent-hover: #b93119;
+  --on-accent: #fffefa;
   --success: #2e7d4f;
-  --highlight: #f2b705;
+  --highlight: #e9b423;
 }
 
 .dark {
@@ -74,6 +74,13 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 /* ------------------------------------------------------------------
@@ -122,12 +129,23 @@ body {
   }
 }
 
+@keyframes footer-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .ql-figure {
   animation: ql-step 3.2s ease-in-out infinite;
 }
 
 .ql-figure > * {
   animation: ql-bob 1.4s ease-in-out infinite;
+}
+
+.footer-ticker {
+  width: max-content;
+  animation: footer-ticker 32s linear infinite;
 }
 
 /* marching-ants dashed edge for tickets */
@@ -140,4 +158,13 @@ body {
   background-size: 24px 2px;
   background-repeat: repeat-x;
   animation: ticket-march 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ql-figure,
+  .ql-figure > *,
+  .footer-ticker,
+  .ticket-march {
+    animation: none;
+  }
 }

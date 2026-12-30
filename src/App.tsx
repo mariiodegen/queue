@@ -1,80 +1,49 @@
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import SignUp from "./pages/SignUp";
-import Explore from "./pages/Explore";
-import MyQueue from "./pages/MyQueue";
-import NotFound from "./pages/NotFound";
-import Navbar from "./components/Navbar";
-import ShopDetail from "./pages/ShopDetails";
-import UserProfilePage from "./pages/UserProfile";
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import { AdminDash } from "./pages/AdminDashboard";
-import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/clerk-react";
 import { Toaster } from "sonner";
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
+import RequireAuth from "./components/RequireAuth";
+import { PageLoader } from "./components/PageStates";
+
+const Home = lazy(() => import("./pages/Home"));
+const Login = lazy(() => import("./pages/Login"));
+const SignUp = lazy(() => import("./pages/SignUp"));
+const Explore = lazy(() => import("./pages/Explore"));
+const MyQueue = lazy(() => import("./pages/MyQueue"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ShopDetail = lazy(() => import("./pages/ShopDetails"));
+const UserProfilePage = lazy(() => import("./pages/UserProfile"));
+const AdminDash = lazy(() => import("./pages/AdminDashboard").then((m) => ({ default: m.AdminDash })));
 
 function App() {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
-      <ErrorBoundary>
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<Home />} />
-          <Route path="/explore" element={<Explore />} />
-          <Route path="/shop/:id" element={<ShopDetail />} />
+      <main className="flex-1">
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              {/* Public Routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/shop/:id" element={<ShopDetail />} />
 
-          {/* Clerk Auth Routes (Using Clerk's built-in UI) */}
-          <Route path="/login/*" element={<Login />} />
-          <Route path="/signup/*" element={<SignUp />} />
+              {/* Clerk Auth Routes */}
+              <Route path="/login/*" element={<Login />} />
+              <Route path="/signup/*" element={<SignUp />} />
 
-          {/* Protected Routes (Only for logged-in users) */}
-          <Route
-            path="/my-queue"
-            element={
-              <>
-                <SignedIn>
-                  <MyQueue />
-                </SignedIn>
-                <SignedOut>
-                  <RedirectToSignIn />
-                </SignedOut>
-              </>
-            }
-          />
+              {/* Protected Routes */}
+              <Route path="/my-queue" element={<RequireAuth><MyQueue /></RequireAuth>} />
+              <Route path="/admin" element={<RequireAuth><AdminDash /></RequireAuth>} />
+              <Route path="/profile/*" element={<RequireAuth><UserProfilePage /></RequireAuth>} />
 
-          <Route
-            path="/admin"
-            element={
-              <>
-                <SignedIn>
-                  <AdminDash />
-                </SignedIn>
-                <SignedOut>
-                  <RedirectToSignIn />
-                </SignedOut>
-              </>
-            }
-          />
-
-          <Route
-            path="/profile/*"
-            element={
-              <>
-                <SignedIn>
-                  <UserProfilePage />
-                </SignedIn>
-                <SignedOut>
-                  <RedirectToSignIn />
-                </SignedOut>
-              </>
-            }
-          />
-
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </ErrorBoundary>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </main>
       <Footer />
       <Toaster
         position="bottom-center"
@@ -92,7 +61,7 @@ function App() {
           },
         }}
       />
-    </>
+    </div>
   );
 }
 

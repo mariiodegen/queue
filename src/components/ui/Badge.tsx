@@ -4,10 +4,10 @@ import { cn } from "../../lib/cn";
 type Variant = "accent" | "outline" | "highlight" | "success";
 
 const VARIANTS: Record<Variant, string> = {
-  accent: "bg-accent text-on-accent",
+  accent: "bg-accent/10 text-accent border border-accent/25",
   outline: "border border-line text-ink-muted",
   highlight: "bg-highlight text-ink",
-  success: "bg-success text-white",
+  success: "bg-success/10 text-success border border-success/25",
 };
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

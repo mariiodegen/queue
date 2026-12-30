@@ -1,5 +1,7 @@
 import React from "react";
-import { Ticket } from "lucide-react";
+import { AlertTriangle } from "./icons";
+import { EmptyTicketIllustration } from "./graphics";
+import { buttonClasses } from "./ui";
 
 interface Props {
   children: React.ReactNode;
@@ -20,21 +22,24 @@ class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.error) {
       return (
         <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-20 h-20 mb-6 flex items-center justify-center rounded-xl border-2 border-dashed border-accent text-accent rotate-[-4deg]">
-            <Ticket size={34} />
+          <div className="relative mb-6">
+            <EmptyTicketIllustration className="w-40" />
+            <span className="absolute -bottom-1 -right-2 w-9 h-9 rounded-lg bg-card border border-line flex items-center justify-center text-accent">
+              <AlertTriangle size={18} />
+            </span>
           </div>
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent font-bold mb-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent font-bold mb-3">
             Something broke
           </p>
-          <h2 className="text-3xl font-extrabold tracking-tight mb-3">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink mb-3">
             This page lost its place in line
           </h2>
-          <p className="text-ink-muted font-medium mb-7 max-w-md">
+          <p className="text-ink-muted font-medium mb-8 max-w-md">
             An unexpected error occurred. Reloading usually fixes it.
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="h-11 px-6 rounded-lg bg-accent text-on-accent shadow-[3px_3px_0_0_var(--ink)] font-mono text-xs uppercase tracking-[0.14em] font-bold hover:bg-accent-hover transition-colors"
+            className={buttonClasses("primary", "md")}
           >
             Reload page
           </button>
