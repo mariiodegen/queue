@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RequireAuth from "./components/RequireAuth";
+import ScrollToTop from "./components/ScrollToTop";
 import { PageLoader } from "./components/PageStates";
 
 const Home = lazy(() => import("./pages/Home"));
@@ -20,6 +21,7 @@ const AdminDash = lazy(() => import("./pages/AdminDashboard").then((m) => ({ def
 function App() {
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollToTop />
       <Navbar />
       <main className="flex-1">
         <ErrorBoundary>
