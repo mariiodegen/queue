@@ -230,6 +230,7 @@ body {
   }
 }
 
+/* "Your place, live": a ticket that advances to #01 and gets served. */
 @keyframes ticket-float {
   0%,
   100% {
@@ -240,14 +241,42 @@ body {
   }
 }
 
+@keyframes ticket-stage-1 {
+  0%, 22% { opacity: 1; }
+  25%, 94% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+
+@keyframes ticket-stage-2 {
+  0%, 23% { opacity: 0; }
+  26%, 46% { opacity: 1; }
+  49%, 100% { opacity: 0; }
+}
+
+@keyframes ticket-stage-3 {
+  0%, 47% { opacity: 0; }
+  50%, 70% { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes ticket-stage-4 {
+  0%, 71% { opacity: 0; }
+  74%, 94% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+
 @keyframes ticket-progress {
-  0% {
-    stroke-dasharray: 0 180;
-  }
-  45%,
-  100% {
-    stroke-dasharray: 90 180;
-  }
+  0%, 24% { stroke-dasharray: 0 180; }
+  27%, 48% { stroke-dasharray: 90 180; }
+  51%, 94% { stroke-dasharray: 180 180; }
+  97%, 100% { stroke-dasharray: 0 180; }
+}
+
+@keyframes ticket-dot-travel {
+  0%, 24% { transform: translateX(0); }
+  27%, 48% { transform: translateX(90px); }
+  51%, 94% { transform: translateX(180px); }
+  97%, 100% { transform: translateX(0); }
 }
 
 @keyframes ticket-dot-pulse {
@@ -262,6 +291,25 @@ body {
   }
 }
 
+@keyframes ticket-status-1 {
+  0%, 24% { fill: var(--accent); }
+  27%, 94% { fill: var(--ink-muted); }
+  97%, 100% { fill: var(--accent); }
+}
+
+@keyframes ticket-status-2 {
+  0%, 24% { fill: var(--ink-muted); }
+  27%, 48% { fill: var(--accent); }
+  51%, 100% { fill: var(--ink-muted); }
+}
+
+@keyframes ticket-status-3 {
+  0%, 48% { fill: var(--ink-muted); }
+  51%, 94% { fill: var(--success); }
+  97%, 100% { fill: var(--ink-muted); }
+}
+
+/* "For businesses": finish a session, call next, and shift the waitlist. */
 @keyframes admin-live-breathe {
   0%,
   100% {
@@ -270,6 +318,64 @@ body {
   50% {
     opacity: 1;
   }
+}
+
+@keyframes admin-stage-a {
+  0%, 26% { opacity: 1; }
+  29%, 94% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+
+@keyframes admin-stage-b {
+  0%, 27% { opacity: 0; }
+  30%, 50% { opacity: 1; }
+  53%, 100% { opacity: 0; }
+}
+
+@keyframes admin-stage-c {
+  0%, 51% { opacity: 0; }
+  54%, 94% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+
+@keyframes admin-waitlist-a {
+  0%, 26% { opacity: 1; transform: translateY(0); }
+  29%, 94% { opacity: 0; transform: translateY(-12px); }
+  97%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes admin-waitlist-b {
+  0%, 27% { opacity: 0; transform: translateY(8px); }
+  30%, 50% { opacity: 1; transform: translateY(0); }
+  53%, 100% { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes admin-waitlist-c {
+  0%, 51% { opacity: 0; transform: translateY(12px); }
+  54%, 94% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes admin-btn-press {
+  0%, 22%, 31%, 100% { transform: scale(1); }
+  26% { transform: scale(0.94); }
+}
+
+@keyframes admin-btn-press-next {
+  0%, 45%, 54%, 100% { transform: scale(1); }
+  49% { transform: scale(0.94); }
+}
+
+@keyframes admin-tap-ripple {
+  0%, 22%, 31%, 100% { opacity: 0; transform: scale(0.6); }
+  26% { opacity: 0.45; transform: scale(1.2); }
+  30% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes admin-tap-ripple-next {
+  0%, 45%, 54%, 100% { opacity: 0; transform: scale(0.6); }
+  49% { opacity: 0.45; transform: scale(1.2); }
+  53% { opacity: 0; transform: scale(2.4); }
 }
 
 @keyframes admin-next-dot {
@@ -284,71 +390,33 @@ body {
   }
 }
 
-.ql-figure {
-  animation: ql-step 3.2s ease-in-out infinite;
-}
-
-.ql-figure > * {
-  animation: ql-bob 1.4s ease-in-out infinite;
-}
-
-.hero-ticket {
-  transform-box: view-box;
-  transform-origin: 358px 20px;
-  animation: hero-ticket-sway 6s ease-in-out infinite;
-}
-
-.hero-person--1 {
-  animation: hero-shuffle-front 8s ease-in-out infinite;
-}
-
-.hero-person--2 {
-  animation: hero-shuffle-mid 8s ease-in-out infinite;
-  animation-delay: 0.35s;
-}
-
-.hero-person--3 {
-  animation: hero-shuffle-back 8s ease-in-out infinite;
-  animation-delay: 0.7s;
-}
-
-.hero-tag {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-tag-bob 8s ease-in-out infinite;
-}
-
-.hero-screen-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-screen-glow 3.6s ease-in-out infinite;
-}
-
-.hero-spark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hero-spark 4.5s ease-in-out infinite;
-}
-
-.hero-spark--2 {
-  animation-delay: 0.8s;
-}
-
-.hero-spark--3 {
-  animation-delay: 1.6s;
-}
-
-.hero-path {
-  animation: hero-line 2.4s linear infinite;
-}
-
 .ticket-float {
   animation: ticket-float 5.5s ease-in-out infinite;
 }
 
+.ticket-stage-1 {
+  animation: ticket-stage-1 8s ease-in-out infinite;
+}
+
+.ticket-stage-2 {
+  animation: ticket-stage-2 8s ease-in-out infinite;
+}
+
+.ticket-stage-3 {
+  animation: ticket-stage-3 8s ease-in-out infinite;
+}
+
+.ticket-stage-4 {
+  animation: ticket-stage-4 8s ease-in-out infinite;
+}
+
 .ticket-progress {
-  stroke-dasharray: 90 180;
-  animation: ticket-progress 4.8s ease-in-out infinite;
+  stroke-dasharray: 0 180;
+  animation: ticket-progress 8s ease-in-out infinite;
+}
+
+.ticket-active-dot {
+  animation: ticket-dot-travel 8s ease-in-out infinite;
 }
 
 .ticket-dot-glow {
@@ -357,8 +425,77 @@ body {
   animation: ticket-dot-pulse 2.4s ease-in-out infinite;
 }
 
+.ticket-status-1 {
+  fill: var(--accent);
+  animation: ticket-status-1 8s ease-in-out infinite;
+}
+
+.ticket-status-2 {
+  fill: var(--ink-muted);
+  animation: ticket-status-2 8s ease-in-out infinite;
+}
+
+.ticket-status-3 {
+  fill: var(--ink-muted);
+  animation: ticket-status-3 8s ease-in-out infinite;
+}
+
 .admin-live {
   animation: admin-live-breathe 2.8s ease-in-out infinite;
+}
+
+.admin-stage-a {
+  animation: admin-stage-a 10s ease-in-out infinite;
+}
+
+.admin-stage-b {
+  opacity: 0;
+  animation: admin-stage-b 10s ease-in-out infinite;
+}
+
+.admin-stage-c {
+  opacity: 0;
+  animation: admin-stage-c 10s ease-in-out infinite;
+}
+
+.admin-waitlist-a {
+  animation: admin-waitlist-a 10s ease-in-out infinite;
+}
+
+.admin-waitlist-b {
+  opacity: 0;
+  animation: admin-waitlist-b 10s ease-in-out infinite;
+}
+
+.admin-waitlist-c {
+  opacity: 0;
+  animation: admin-waitlist-c 10s ease-in-out infinite;
+}
+
+.admin-btn-press,
+.admin-btn-press-next,
+.admin-tap-ripple,
+.admin-tap-ripple--next {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.admin-btn-press {
+  animation: admin-btn-press 10s ease-in-out infinite;
+}
+
+.admin-btn-press-next {
+  animation: admin-btn-press-next 10s ease-in-out infinite;
+}
+
+.admin-tap-ripple {
+  opacity: 0;
+  animation: admin-tap-ripple 10s ease-out infinite;
+}
+
+.admin-tap-ripple--next {
+  opacity: 0;
+  animation: admin-tap-ripple-next 10s ease-out infinite;
 }
 
 .admin-next-dot {
@@ -396,12 +533,44 @@ body {
   .hero-spark,
   .hero-path,
   .ticket-float,
+  .ticket-stage-1,
+  .ticket-stage-2,
+  .ticket-stage-3,
+  .ticket-stage-4,
   .ticket-progress,
+  .ticket-active-dot,
   .ticket-dot-glow,
+  .ticket-status-1,
+  .ticket-status-2,
+  .ticket-status-3,
   .admin-live,
+  .admin-stage-a,
+  .admin-stage-b,
+  .admin-stage-c,
+  .admin-waitlist-a,
+  .admin-waitlist-b,
+  .admin-waitlist-c,
+  .admin-btn-press,
+  .admin-btn-press-next,
+  .admin-tap-ripple,
+  .admin-tap-ripple--next,
   .admin-next-dot,
   .footer-ticker,
   .ticket-march {
     animation: none;
+  }
+
+  .ticket-stage-2,
+  .ticket-stage-3,
+  .ticket-stage-4,
+  .admin-stage-b,
+  .admin-stage-c,
+  .admin-waitlist-b,
+  .admin-waitlist-c {
+    opacity: 0;
+  }
+
+  .ticket-progress {
+    stroke-dasharray: 90 180;
   }
 }

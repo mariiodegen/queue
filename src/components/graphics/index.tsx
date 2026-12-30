@@ -8,6 +8,40 @@ type IllustrationProps = SVGProps<SVGSVGElement> & { size?: number | string };
 const TICKET_PATH =
   "M8 4h16a6 6 0 0 1 6 6v2.5a3.5 3.5 0 0 0 0 7V22a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6v-2.5a3.5 3.5 0 0 0 0-7V10a6 6 0 0 1 6-6Z";
 
+/** The Ticket-Q monogram embedded in another SVG, with a locally scoped mask. */
+function EmbeddedLogoMark({
+  id,
+  x,
+  y,
+  size,
+  fill,
+  cutout = "black",
+}: {
+  id: string;
+  x: number;
+  y: number;
+  size: number;
+  fill: string;
+  cutout?: string;
+}) {
+  const scale = size / 32;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <mask id={id}>
+        <rect width="32" height="32" fill="white" />
+        <circle cx="14" cy="15" r="6" fill={cutout} stroke={cutout} strokeWidth="3.4" />
+        <path
+          d="m18.2 19.2 5.3 5.3"
+          stroke={cutout}
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </mask>
+      <path d={TICKET_PATH} fill={fill} mask={`url(#${id})`} />
+    </g>
+  );
+}
+
 /** Custom Ticket-Q mark used in the navbar, footer, auth pages and boot splash. */
 export function LogoMark({ size = 24, className, ...rest }: IllustrationProps) {
   const maskId = `ql-logo-${useId().replace(/:/g, "")}`;
@@ -22,17 +56,13 @@ export function LogoMark({ size = 24, className, ...rest }: IllustrationProps) {
       className={className}
       {...rest}
     >
-      <mask id={maskId}>
-        <rect width="32" height="32" fill="white" />
-        <circle cx="14" cy="15" r="6" stroke="black" strokeWidth="3.4" />
-        <path
-          d="m18.2 19.2 5.3 5.3"
-          stroke="black"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-        />
-      </mask>
-      <path d={TICKET_PATH} fill="currentColor" mask={`url(#${maskId})`} />
+      <EmbeddedLogoMark
+        id={maskId}
+        x={0}
+        y={0}
+        size={32}
+        fill="currentColor"
+      />
     </svg>
   );
 }
@@ -62,6 +92,7 @@ export function Logo({
  * with a hanging ticket and directional line — all in the app's palette.
  */
 export function QueueIllustration({ className, ...rest }: GraphicProps) {
+  const markId = `ql-hero-${useId().replace(/:/g, "")}`;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -106,10 +137,17 @@ export function QueueIllustration({ className, ...rest }: GraphicProps) {
       <g className="hero-ticket" transform="rotate(-5 358 84)">
         <rect x="322" y="64" width="72" height="40" rx="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" />
         <path d="M358 64v40" stroke="var(--on-accent)" strokeWidth="1.25" strokeDasharray="3 3" />
-        <text x="340" y="89" textAnchor="middle" fontFamily="'Space Mono', monospace" fontSize="11" fontWeight="700" fill="var(--on-accent)">
-          Q
+        <EmbeddedLogoMark
+          id={markId}
+          x={329}
+          y={69}
+          size={30}
+          fill="var(--on-accent)"
+          cutout="var(--accent)"
+        />
+        <text x="376" y="89" textAnchor="middle" fontFamily="'Space Mono', monospace" fontSize="11" fontWeight="700" fill="var(--on-accent)">
+          01
         </text>
-        <circle cx="376" cy="84" r="5" fill="var(--on-accent)" />
       </g>
 
       {/* queue direction floor marks */}
@@ -199,6 +237,23 @@ export function EmptyTicketIllustration({ className, ...rest }: GraphicProps) {
 /** Vector phone + ticket preview for the "Your place, live" landing section. */
 export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
   const mono = "'Space Mono', monospace";
+  const markId = `ql-ticket-${useId().replace(/:/g, "")}`;
+
+  /** One animated view of the ticket's position, label and wait estimate. */
+  const stage = (index: number, label: string, position: string, wait: string) => (
+    <g className={`ticket-stage-${index}`}>
+      <text x="56" y="182" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--ink-muted)">
+        {label}
+      </text>
+      <text x="56" y="224" fontFamily={mono} fontSize="48" fontWeight="700" letterSpacing="-3" fill="var(--accent)">
+        {position}
+      </text>
+      <text x="188" y="218" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
+        {wait}
+      </text>
+    </g>
+  );
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -214,56 +269,71 @@ export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
       <path d="M128 30h52" stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
 
       {/* app bar */}
-      <rect x="40" y="42" width="22" height="16" rx="4" fill="var(--accent)" />
-      <text x="70" y="54" fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2" fill="var(--ink)">
+      <rect x="40" y="40" width="22" height="22" rx="5" fill="var(--accent)" />
+      <EmbeddedLogoMark
+        id={markId}
+        x={41}
+        y={41}
+        size={20}
+        fill="var(--on-accent)"
+        cutout="var(--accent)"
+      />
+      <text x="68" y="54" fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2" fill="var(--ink)">
         Q-LINE
       </text>
       <circle cx="266" cy="50" r="6" fill="var(--line)" />
 
       {/* ticket */}
       <g className="ticket-float">
-      <rect x="40" y="74" width="228" height="240" rx="12" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
-      <rect x="56" y="90" width="64" height="20" rx="4" fill="var(--accent)" />
-      <text x="65" y="104" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--on-accent)">
-        BARBER
-      </text>
-      <text x="56" y="136" fontSize="18" fontWeight="800" letterSpacing="-0.02em" fill="var(--ink)">
-        The Razor&apos;s Edge
-      </text>
-      <text x="56" y="154" fontSize="10" fontWeight="500" fill="var(--ink-muted)">
-        Downtown · Main St
-      </text>
-      <text x="56" y="182" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--ink-muted)">
-        YOUR PLACE
-      </text>
-      <text x="56" y="224" fontFamily={mono} fontSize="48" fontWeight="700" letterSpacing="-3" fill="var(--accent)">
-        #03
-      </text>
-      <text x="188" y="218" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
-        ~12 MIN
-      </text>
+        <rect x="40" y="74" width="228" height="240" rx="12" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
+        <rect x="56" y="90" width="64" height="20" rx="4" fill="var(--accent)" />
+        <text x="65" y="104" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--on-accent)">
+          BARBER
+        </text>
+        <text x="56" y="136" fontSize="18" fontWeight="800" letterSpacing="-0.02em" fill="var(--ink)">
+          The Razor&apos;s Edge
+        </text>
+        <text x="56" y="154" fontSize="10" fontWeight="500" fill="var(--ink-muted)">
+          Downtown · Main St
+        </text>
 
-      {/* perforation + side notches */}
-      <path d="M48 234h212" stroke="var(--line)" strokeWidth="1.5" strokeDasharray="4 5" />
-      <circle cx="40" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
-      <circle cx="268" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+        {stage(1, "YOUR PLACE", "#03", "~12 MIN")}
+        {stage(2, "NEXT UP", "#02", "~6 MIN")}
+        {stage(3, "YOU'RE UP", "#01", "NOW")}
+        <g className="ticket-stage-4">
+          <text x="56" y="182" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--success)">
+            ALL DONE
+          </text>
+          <circle cx="80" cy="206" r="22" fill="var(--success)" />
+          <path d="m70 206 7 7 13-14" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="188" y="218" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--success)">
+            SERVED
+          </text>
+        </g>
 
-      {/* status timeline */}
-      <path d="M70 266h180" stroke="var(--line)" strokeWidth="2" />
-      <path d="M70 266h90" stroke="var(--accent)" strokeWidth="2" className="ticket-progress" />
-      <circle cx="70" cy="266" r="7" fill="var(--accent)" />
-      <circle cx="160" cy="266" r="11" fill="var(--accent)" className="ticket-dot-glow" />
-      <circle cx="160" cy="266" r="7" fill="var(--card)" stroke="var(--accent)" strokeWidth="2" className="ticket-dot" />
-      <circle cx="250" cy="266" r="7" fill="var(--card)" stroke="var(--line)" strokeWidth="2" />
-      <text x="70" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink)">
-        JOINED
-      </text>
-      <text x="160" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--accent)">
-        NEXT UP
-      </text>
-      <text x="250" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
-        SERVED
-      </text>
+        {/* perforation + side notches */}
+        <path d="M48 234h212" stroke="var(--line)" strokeWidth="1.5" strokeDasharray="4 5" />
+        <circle cx="40" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+        <circle cx="268" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+
+        {/* status timeline: joined -> next up -> served */}
+        <path d="M70 266h180" stroke="var(--line)" strokeWidth="2" />
+        <path d="M70 266h180" stroke="var(--accent)" strokeWidth="2" className="ticket-progress" />
+        <circle cx="70" cy="266" r="7" fill="var(--accent)" />
+        <g className="ticket-active-dot">
+          <circle cx="70" cy="266" r="11" fill="var(--accent)" className="ticket-dot-glow" />
+          <circle cx="70" cy="266" r="7" fill="var(--card)" stroke="var(--accent)" strokeWidth="2" />
+        </g>
+        <circle cx="250" cy="266" r="7" fill="var(--card)" stroke="var(--line)" strokeWidth="2" />
+        <text x="70" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" className="ticket-status-1">
+          JOINED
+        </text>
+        <text x="160" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" className="ticket-status-2">
+          NEXT UP
+        </text>
+        <text x="250" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" className="ticket-status-3">
+          SERVED
+        </text>
       </g>
 
       <text x="154" y="356" textAnchor="middle" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--ink-muted)">
@@ -276,11 +346,50 @@ export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
 /** Vector dashboard preview for the "For businesses" landing section. */
 export function AdminPreview({ className, ...rest }: GraphicProps) {
   const mono = "'Space Mono', monospace";
-  const rows = [
+  const markId = `ql-admin-${useId().replace(/:/g, "")}`;
+
+  const waitlistRows = [
     { num: "#3", name: "Alex Rivera", time: "10:24" },
     { num: "#4", name: "Sam Patel", time: "10:27" },
     { num: "#5", name: "Jordan Lee", time: "10:31" },
   ];
+  const shiftedRows = [
+    { num: "#4", name: "Sam Patel", time: "10:27" },
+    { num: "#5", name: "Jordan Lee", time: "10:31" },
+    { num: "#6", name: "Casey Kim", time: "10:35" },
+  ];
+
+  const renderRows = (rows: typeof waitlistRows, nextIndex: number | null) =>
+    rows.map((row, i) => {
+      const y = 110 + i * 52;
+      const next = i === nextIndex;
+      return (
+        <g key={row.num}>
+          <rect
+            x="222"
+            y={y}
+            width="196"
+            height="44"
+            rx="8"
+            fill={next ? "var(--card)" : "var(--surface)"}
+            stroke={next ? "var(--accent)" : "var(--line)"}
+            strokeOpacity={next ? 0.35 : 1}
+          />
+          <rect x="232" y={y + 8} width="28" height="28" rx="6" fill="var(--card)" stroke="var(--line)" />
+          <text x="246" y={y + 26} textAnchor="middle" fontFamily={mono} fontSize="10" fontWeight="700" fill="var(--ink)">
+            {row.num}
+          </text>
+          <text x="270" y={y + 20} fontSize="12" fontWeight="700" fill="var(--ink)">
+            {row.name}
+          </text>
+          <text x="270" y={y + 34} fontFamily={mono} fontSize="8" fill="var(--ink-muted)">
+            {row.time}
+          </text>
+          {next && <circle cx="404" cy={y + 22} r="3" fill="var(--accent)" className="admin-next-dot" />}
+        </g>
+      );
+    });
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -292,8 +401,16 @@ export function AdminPreview({ className, ...rest }: GraphicProps) {
     >
       <rect x="18" y="16" width="430" height="288" rx="14" fill="var(--line)" />
       <rect x="8" y="6" width="430" height="288" rx="14" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
-      <rect x="24" y="22" width="22" height="16" rx="4" fill="var(--accent)" />
-      <text x="54" y="34" fontFamily={mono} fontSize="10" fontWeight="700" letterSpacing="1.5" fill="var(--ink)">
+      <rect x="24" y="20" width="22" height="22" rx="5" fill="var(--accent)" />
+      <EmbeddedLogoMark
+        id={markId}
+        x={25}
+        y={21}
+        size={20}
+        fill="var(--on-accent)"
+        cutout="var(--accent)"
+      />
+      <text x="52" y="34" fontFamily={mono} fontSize="10" fontWeight="700" letterSpacing="1.5" fill="var(--ink)">
         THE RAZOR&apos;S EDGE
       </text>
       <g className="admin-live">
@@ -307,56 +424,77 @@ export function AdminPreview({ className, ...rest }: GraphicProps) {
 
       {/* Now serving */}
       <rect x="22" y="70" width="180" height="208" rx="10" fill="var(--ink)" />
-      <text x="38" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--canvas)" fillOpacity="0.6">
-        NOW SERVING
-      </text>
-      <text x="38" y="140" fontFamily={mono} fontSize="38" fontWeight="700" letterSpacing="-2" fill="var(--accent)">
-        #02
-      </text>
-      <text x="38" y="170" fontSize="17" fontWeight="800" letterSpacing="-0.02em" fill="var(--canvas)">
-        Maya Chen
-      </text>
-      <text x="38" y="190" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--canvas)" fillOpacity="0.55">
-        Started 10:18
-      </text>
-      <rect x="38" y="222" width="148" height="38" rx="8" fill="var(--success)" />
-      <text x="112" y="245" textAnchor="middle" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="white">
-        FINISH SESSION
-      </text>
+
+      {/* Stage A: finish Maya's session */}
+      <g className="admin-stage-a">
+        <text x="38" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--canvas)" fillOpacity="0.6">
+          NOW SERVING
+        </text>
+        <text x="38" y="140" fontFamily={mono} fontSize="38" fontWeight="700" letterSpacing="-2" fill="var(--accent)">
+          #02
+        </text>
+        <text x="38" y="170" fontSize="17" fontWeight="800" letterSpacing="-0.02em" fill="var(--canvas)">
+          Maya Chen
+        </text>
+        <text x="38" y="190" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--canvas)" fillOpacity="0.55">
+          Started 10:18
+        </text>
+        <g className="admin-btn-press">
+          <rect x="38" y="222" width="148" height="38" rx="8" fill="var(--success)" />
+          <text x="112" y="245" textAnchor="middle" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="white">
+            FINISH SESSION
+          </text>
+        </g>
+        <circle cx="112" cy="241" r="8" fill="var(--success)" className="admin-tap-ripple admin-tap-ripple--finish" />
+      </g>
+
+      {/* Stage B: counter clear, call next customer */}
+      <g className="admin-stage-b">
+        <text x="38" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--canvas)" fillOpacity="0.6">
+          NOW SERVING
+        </text>
+        <text x="38" y="142" fontSize="20" fontWeight="800" letterSpacing="-0.02em" fill="var(--canvas)">
+          Counter is clear
+        </text>
+        <text x="38" y="166" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--canvas)" fillOpacity="0.55">
+          Alex Rivera is next up
+        </text>
+        <g className="admin-btn-press-next">
+          <rect x="38" y="222" width="148" height="38" rx="8" fill="var(--accent)" />
+          <text x="112" y="245" textAnchor="middle" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--on-accent)">
+            CALL NEXT
+          </text>
+        </g>
+        <circle cx="112" cy="241" r="8" fill="var(--accent)" className="admin-tap-ripple admin-tap-ripple--next" />
+      </g>
+
+      {/* Stage C: Alex promoted, waitlist shifted up */}
+      <g className="admin-stage-c">
+        <text x="38" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--canvas)" fillOpacity="0.6">
+          NOW SERVING
+        </text>
+        <text x="38" y="140" fontFamily={mono} fontSize="38" fontWeight="700" letterSpacing="-2" fill="var(--accent)">
+          #03
+        </text>
+        <text x="38" y="170" fontSize="17" fontWeight="800" letterSpacing="-0.02em" fill="var(--canvas)">
+          Alex Rivera
+        </text>
+        <text x="38" y="190" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--canvas)" fillOpacity="0.55">
+          Started 10:28
+        </text>
+        <rect x="38" y="222" width="148" height="38" rx="8" fill="var(--success)" />
+        <text x="112" y="245" textAnchor="middle" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="white">
+          FINISH SESSION
+        </text>
+      </g>
 
       {/* Upcoming waitlist */}
       <text x="222" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--ink-muted)">
         UPCOMING WAITLIST
       </text>
-      {rows.map((row, i) => {
-        const y = 110 + i * 52;
-        const next = i === 0;
-        return (
-          <g key={row.num} className={next ? "admin-row-next" : undefined}>
-            <rect
-              x="222"
-              y={y}
-              width="196"
-              height="44"
-              rx="8"
-              fill={next ? "var(--card)" : "var(--surface)"}
-              stroke={next ? "var(--accent)" : "var(--line)"}
-              strokeOpacity={next ? 0.35 : 1}
-            />
-            <rect x="232" y={y + 8} width="28" height="28" rx="6" fill="var(--card)" stroke="var(--line)" />
-            <text x="246" y={y + 26} textAnchor="middle" fontFamily={mono} fontSize="10" fontWeight="700" fill="var(--ink)">
-              {row.num}
-            </text>
-            <text x="270" y={y + 20} fontSize="12" fontWeight="700" fill="var(--ink)">
-              {row.name}
-            </text>
-            <text x="270" y={y + 34} fontFamily={mono} fontSize="8" fill="var(--ink-muted)">
-              {row.time}
-            </text>
-            {next && <circle cx="404" cy={y + 22} r="3" fill="var(--accent)" className="admin-next-dot" />}
-          </g>
-        );
-      })}
+      <g className="admin-waitlist-a">{renderRows(waitlistRows, 0)}</g>
+      <g className="admin-waitlist-b">{renderRows(waitlistRows, 0)}</g>
+      <g className="admin-waitlist-c">{renderRows(shiftedRows, null)}</g>
     </svg>
   );
 }
