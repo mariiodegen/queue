@@ -135,12 +135,63 @@ body {
   }
 }
 
+/* Hero illustration: a slow, calm shuffle toward the counter. */
+@keyframes hero-shuffle {
+  0%,
+  18%,
+  100% {
+    transform: translateX(0);
+  }
+  48%,
+  64% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes hero-ticket-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes hero-line {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
 .ql-figure {
   animation: ql-step 3.2s ease-in-out infinite;
 }
 
 .ql-figure > * {
   animation: ql-bob 1.4s ease-in-out infinite;
+}
+
+.hero-ticket {
+  transform-box: view-box;
+  transform-origin: 358px 20px;
+  animation: hero-ticket-sway 6s ease-in-out infinite;
+}
+
+.hero-person {
+  animation: hero-shuffle 7.5s ease-in-out infinite;
+}
+
+.hero-person--2 {
+  animation-delay: 0.6s;
+}
+
+.hero-person--3 {
+  animation-delay: 1.2s;
+}
+
+.hero-path {
+  animation: hero-line 2.8s linear infinite;
 }
 
 .footer-ticker {
@@ -163,6 +214,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ql-figure,
   .ql-figure > *,
+  .hero-ticket,
+  .hero-person,
+  .hero-path,
   .footer-ticker,
   .ticket-march {
     animation: none;

@@ -1,6 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Smartphone, Zap, Ticket } from "../components/icons";
-import { QueueIllustration } from "../components/graphics";
+import {
+  AdminPreview,
+  QueueIllustration,
+  QueueTicketPreview,
+} from "../components/graphics";
 import { buttonClasses } from "../components/ui";
 
 const STEPS = [
@@ -24,23 +28,17 @@ const STEPS = [
   },
 ];
 
-const Home = () => {
-  const navigate = useNavigate();
+const CATEGORIES = ["Barbers", "Clinics", "Laundromats", "Food spots", "More"];
 
+const Home = () => {
   return (
     <div className="bg-canvas text-ink">
-      <section className="pt-20 pb-28 md:pt-28 md:pb-36">
+      <section className="pt-20 pb-24 md:pt-28 md:pb-28">
         <div className="container-page grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 border border-line text-ink-muted px-3 py-1.5 rounded mb-8">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute h-full w-full rounded-full bg-accent opacity-60" />
-                <span className="relative rounded-full h-2 w-2 bg-accent" />
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-bold">
-                Live queues, right now
-              </span>
-            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-muted font-bold mb-7">
+              No more standing in line
+            </p>
 
             <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.95] mb-7">
               Stop waiting.
@@ -55,28 +53,38 @@ const Home = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => navigate("/explore")}
-                className={buttonClasses("primary", "lg")}
-              >
+              <Link to="/explore" className={buttonClasses("primary", "lg")}>
                 Find a shop <ArrowRight size={16} />
-              </button>
-              <button
-                onClick={() => navigate("/login")}
-                className={buttonClasses("outline", "lg")}
-              >
+              </Link>
+              <Link to="/admin" className={buttonClasses("outline", "lg")}>
                 For business
-              </button>
+              </Link>
             </div>
           </div>
 
-          <div className="hidden md:block">
+          <div className="mt-14 md:mt-0">
             <QueueIllustration className="w-full h-auto" />
           </div>
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-surface border-y border-line">
+      <div className="border-y border-line">
+        <div className="container-page py-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span className="text-ink-muted font-bold mr-2">Made for</span>
+          {CATEGORIES.map((category, i) => (
+            <span key={category} className="flex items-center gap-3">
+              <span className="font-bold text-ink">{category}</span>
+              {i < CATEGORIES.length - 1 && (
+                <span className="text-accent" aria-hidden>
+                  ·
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="py-24 md:py-32 bg-surface">
         <div className="container-page">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent font-bold mb-4">
             How it works
@@ -95,7 +103,10 @@ const Home = () => {
                   <span className="font-mono text-2xl font-bold text-ink-muted/50 group-hover:text-accent transition-colors">
                     {num}
                   </span>
-                  <Icon size={22} className="text-ink-muted group-hover:text-accent transition-colors" />
+                  <Icon
+                    size={22}
+                    className="text-ink-muted group-hover:text-accent transition-colors"
+                  />
                 </div>
                 <h3 className="text-xl font-extrabold tracking-tight mb-3 text-ink">
                   {title}
@@ -110,53 +121,82 @@ const Home = () => {
       </section>
 
       <section className="py-24 md:py-32">
-        <div className="container-page flex flex-col md:flex-row items-start justify-between gap-12">
+        <div className="container-page grid md:grid-cols-2 gap-16 items-center">
           <div className="max-w-md">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-5 text-ink">
-              Built for places where lines get long.
-            </h2>
-            <p className="text-ink-muted font-medium leading-relaxed">
-              Barbershops, clinics, laundromats, food joints — if people queue
-              for it, Q-LINE runs it.
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent font-bold mb-4">
+              Your place, live
             </p>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-5 text-ink">
+              Know exactly when to show up.
+            </h2>
+            <p className="text-ink-muted font-medium leading-relaxed mb-9">
+              Your ticket updates as the line moves. Wander the block, grab a
+              coffee, or run an errand — you'll know the moment you're next.
+            </p>
+            <ul className="space-y-4">
+              {[
+                { icon: Zap, text: "Live position, always up to date" },
+                { icon: Clock, text: "Honest wait estimate before you join" },
+                { icon: Ticket, text: "One digital ticket, nothing to print" },
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-lg border border-line bg-surface flex items-center justify-center text-accent shrink-0">
+                    <Icon size={15} />
+                  </span>
+                  <span className="font-medium text-sm text-ink">{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full md:w-auto">
-            {[
-              { icon: Zap, label: "Real-time positions" },
-              { icon: Smartphone, label: "One-tap joining" },
-              { icon: Clock, label: "Accurate wait times" },
-            ].map(({ icon: Icon, label }) => (
-              <div
-                key={label}
-                className="flex items-center gap-3 border border-line bg-card rounded-lg px-5 py-5"
-              >
-                <span className="text-accent">
-                  <Icon size={18} />
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-bold text-ink">
-                  {label}
-                </span>
-              </div>
-            ))}
+
+          <div className="flex justify-center md:justify-end">
+            <QueueTicketPreview className="w-full max-w-sm h-auto" />
           </div>
         </div>
       </section>
 
-      <section className="pb-28">
+      <section className="py-24 md:py-32 bg-surface border-y border-line">
+        <div className="container-page grid md:grid-cols-2 gap-16 items-center">
+          <div className="order-2 md:order-1 flex justify-center md:justify-start">
+            <AdminPreview className="w-full max-w-lg h-auto" />
+          </div>
+
+          <div className="order-1 md:order-2 max-w-md">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent font-bold mb-4">
+              For businesses
+            </p>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-5 text-ink">
+              Your counter, organized.
+            </h2>
+            <p className="text-ink-muted font-medium leading-relaxed mb-9">
+              Run your waitlist from any phone. Call the next customer, keep
+              everyone's place straight, and let people browse while they wait.
+            </p>
+            <Link
+              to="/admin"
+              className={buttonClasses("outline", "md")}
+            >
+              Open your business hub <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-32">
         <div className="container-page">
-          <div className="bg-card rounded-2xl p-12 md:p-20 text-center border border-line relative overflow-hidden">
+          <div className="bg-card rounded-2xl p-12 md:p-20 text-center border border-line">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent font-bold mb-5">
               Ready when you are
             </p>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-ink mb-9">
               Ready to skip the line?
             </h2>
-            <button
-              onClick={() => navigate("/explore")}
+            <Link
+              to="/explore"
               className="inline-flex items-center gap-2 bg-accent text-on-accent px-8 py-4 rounded-lg font-mono text-sm uppercase tracking-[0.16em] font-bold hover:bg-accent-hover transition-colors"
             >
-              Get started now <ArrowRight size={16} />
-            </button>
+              Find a shop <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>

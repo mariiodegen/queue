@@ -102,7 +102,7 @@ export function QueueIllustration({ className, ...rest }: GraphicProps) {
 
       {/* hanging ticket above counter */}
       <path d="M358 20v44" stroke="var(--line)" strokeWidth="2" strokeLinecap="round" />
-      <g transform="rotate(-5 358 84)">
+      <g className="hero-ticket" transform="rotate(-5 358 84)">
         <rect x="322" y="64" width="72" height="40" rx="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" />
         <path d="M358 64v40" stroke="var(--on-accent)" strokeWidth="1.25" strokeDasharray="3 3" />
         <text x="340" y="89" textAnchor="middle" fontFamily="'Space Mono', monospace" fontSize="11" fontWeight="700" fill="var(--on-accent)">
@@ -112,13 +112,20 @@ export function QueueIllustration({ className, ...rest }: GraphicProps) {
       </g>
 
       {/* queue direction floor marks */}
-      <path d="M90 292h180" stroke="var(--accent)" strokeWidth="2" strokeDasharray="6 8" strokeLinecap="round" />
+      <path
+        className="hero-path"
+        d="M90 292h180"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        strokeDasharray="6 8"
+        strokeLinecap="round"
+      />
       <path d="m260 286 10 6-10 6" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
       {/* three people in line, front person stepping forward */}
-      <Person x={76} y={200} scale={0.9} accent={false} />
-      <Person x={146} y={200} scale={0.95} accent={false} />
-      <Person x={220} y={196} scale={1} accent />
+      <g className="hero-person hero-person--3"><Person x={76} y={200} scale={0.9} accent={false} /></g>
+      <g className="hero-person hero-person--2"><Person x={146} y={200} scale={0.95} accent={false} /></g>
+      <g className="hero-person hero-person--1"><Person x={220} y={196} scale={1} accent /></g>
 
       {/* number tag on front person */}
       <g transform="rotate(7 244 172)">
@@ -180,6 +187,154 @@ export function EmptyTicketIllustration({ className, ...rest }: GraphicProps) {
         <path d="M122 47v5l3 2" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
         <path d="M112 75h20" stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
       </g>
+    </svg>
+  );
+}
+
+/** Vector phone + ticket preview for the "Your place, live" landing section. */
+export function QueueTicketPreview({ className, ...rest }: GraphicProps) {
+  const mono = "'Space Mono', monospace";
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 320 420"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...rest}
+    >
+      <rect x="24" y="16" width="284" height="392" rx="26" fill="var(--line)" />
+      <rect x="12" y="6" width="284" height="392" rx="26" fill="var(--card)" stroke="var(--ink)" strokeWidth="2" />
+      <rect x="24" y="20" width="260" height="364" rx="16" fill="var(--surface)" stroke="var(--line)" strokeWidth="1.5" />
+      <path d="M128 30h52" stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
+
+      {/* app bar */}
+      <rect x="40" y="42" width="22" height="16" rx="4" fill="var(--accent)" />
+      <text x="70" y="54" fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2" fill="var(--ink)">
+        Q-LINE
+      </text>
+      <circle cx="266" cy="50" r="6" fill="var(--line)" />
+
+      {/* ticket */}
+      <rect x="40" y="74" width="228" height="240" rx="12" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
+      <rect x="56" y="90" width="64" height="20" rx="4" fill="var(--accent)" />
+      <text x="65" y="104" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--on-accent)">
+        BARBER
+      </text>
+      <text x="56" y="136" fontSize="18" fontWeight="800" letterSpacing="-0.02em" fill="var(--ink)">
+        The Razor&apos;s Edge
+      </text>
+      <text x="56" y="154" fontSize="10" fontWeight="500" fill="var(--ink-muted)">
+        Downtown · Main St
+      </text>
+      <text x="56" y="182" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--ink-muted)">
+        YOUR PLACE
+      </text>
+      <text x="56" y="224" fontFamily={mono} fontSize="48" fontWeight="700" letterSpacing="-3" fill="var(--accent)">
+        #03
+      </text>
+      <text x="188" y="218" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
+        ~12 MIN
+      </text>
+
+      {/* perforation + side notches */}
+      <path d="M48 234h212" stroke="var(--line)" strokeWidth="1.5" strokeDasharray="4 5" />
+      <circle cx="40" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+      <circle cx="268" cy="234" r="9" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+
+      {/* status timeline */}
+      <path d="M70 266h180" stroke="var(--line)" strokeWidth="2" />
+      <path d="M70 266h90" stroke="var(--accent)" strokeWidth="2" />
+      <circle cx="70" cy="266" r="7" fill="var(--accent)" />
+      <circle cx="160" cy="266" r="7" fill="var(--card)" stroke="var(--accent)" strokeWidth="2" />
+      <circle cx="250" cy="266" r="7" fill="var(--card)" stroke="var(--line)" strokeWidth="2" />
+      <text x="70" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink)">
+        JOINED
+      </text>
+      <text x="160" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--accent)">
+        NEXT UP
+      </text>
+      <text x="250" y="290" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1" fill="var(--ink-muted)">
+        SERVED
+      </text>
+
+      <text x="154" y="356" textAnchor="middle" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--ink-muted)">
+        Show this at the counter
+      </text>
+    </svg>
+  );
+}
+
+/** Vector dashboard preview for the "For businesses" landing section. */
+export function AdminPreview({ className, ...rest }: GraphicProps) {
+  const mono = "'Space Mono', monospace";
+  const rows = [
+    { num: "#3", name: "Alex Rivera", time: "10:24" },
+    { num: "#4", name: "Sam Patel", time: "10:27" },
+    { num: "#5", name: "Jordan Lee", time: "10:31" },
+  ];
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 460 320"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...rest}
+    >
+      <rect x="18" y="16" width="430" height="288" rx="14" fill="var(--line)" />
+      <rect x="8" y="6" width="430" height="288" rx="14" fill="var(--card)" stroke="var(--ink)" strokeWidth="1.5" />
+      <rect x="24" y="22" width="22" height="16" rx="4" fill="var(--accent)" />
+      <text x="54" y="34" fontFamily={mono} fontSize="10" fontWeight="700" letterSpacing="1.5" fill="var(--ink)">
+        THE RAZOR&apos;S EDGE
+      </text>
+      <rect x="362" y="20" width="56" height="20" rx="10" fill="var(--success)" fillOpacity="0.14" />
+      <text x="390" y="34" textAnchor="middle" fontFamily={mono} fontSize="8" fontWeight="700" letterSpacing="1.5" fill="var(--success)">
+        LIVE
+      </text>
+      <path d="M8 54h430" stroke="var(--line)" strokeWidth="1.5" />
+
+      {/* Now serving */}
+      <rect x="22" y="70" width="180" height="208" rx="10" fill="var(--ink)" />
+      <text x="38" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--canvas)" fillOpacity="0.6">
+        NOW SERVING
+      </text>
+      <text x="38" y="140" fontFamily={mono} fontSize="38" fontWeight="700" letterSpacing="-2" fill="var(--accent)">
+        #02
+      </text>
+      <text x="38" y="170" fontSize="17" fontWeight="800" letterSpacing="-0.02em" fill="var(--canvas)">
+        Maya Chen
+      </text>
+      <text x="38" y="190" fontFamily={mono} fontSize="9" letterSpacing="1" fill="var(--canvas)" fillOpacity="0.55">
+        Started 10:18
+      </text>
+      <rect x="38" y="222" width="148" height="38" rx="8" fill="var(--success)" />
+      <text x="112" y="245" textAnchor="middle" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="1" fill="white">
+        FINISH SESSION
+      </text>
+
+      {/* Upcoming waitlist */}
+      <text x="222" y="96" fontFamily={mono} fontSize="9" fontWeight="700" letterSpacing="2" fill="var(--ink-muted)">
+        UPCOMING WAITLIST
+      </text>
+      {rows.map((row, i) => {
+        const y = 110 + i * 52;
+        return (
+          <g key={row.num}>
+            <rect x="222" y={y} width="196" height="44" rx="8" fill="var(--surface)" stroke="var(--line)" />
+            <rect x="232" y={y + 8} width="28" height="28" rx="6" fill="var(--card)" stroke="var(--line)" />
+            <text x="246" y={y + 26} textAnchor="middle" fontFamily={mono} fontSize="10" fontWeight="700" fill="var(--ink)">
+              {row.num}
+            </text>
+            <text x="270" y={y + 20} fontSize="12" fontWeight="700" fill="var(--ink)">
+              {row.name}
+            </text>
+            <text x="270" y={y + 34} fontFamily={mono} fontSize="8" fill="var(--ink-muted)">
+              {row.time}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
